@@ -1,0 +1,23 @@
+{
+  "name": "Sajilo Mart",
+  "short_name": "Sajilo",
+  "description": "Sajilo Mart - Home Delivery in Dubai",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf0e6",
+  "theme_color": "#7d0a0e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
