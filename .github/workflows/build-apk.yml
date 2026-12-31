@@ -137,7 +137,7 @@ jobs:
           }
           EOF
 
-          HOST="sajilo-mart.sameerkhan7980ssss.workers.dev"
+          HOST="sajilo-mart-apk.sameerkhan7980ssss.workers.dev"
           REPO="sajilo-mart"
           LIVE_URL="https://${HOST}/"
           cat << EOF > capacitor.config.json
