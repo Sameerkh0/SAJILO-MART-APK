@@ -1,0 +1,167 @@
+name: Build SAJILO MART APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Create Capacitor Android App
+        run: |
+          mkdir sajilo-app && cd sajilo-app
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/geolocation@6
+          npx cap init "SAJILO MART" "com.sajilo.mart" --web-dir=www
+          mkdir www
+          cp ../*.html ../*.jpg ../*.json ../*.js www/ 2>/dev/null || true
+          npx cap add android
+
+      - name: Convert Logo, Inject Active GPS Bridge & Configure Live Auto-Update
+        run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          cd sajilo-app
+          for dir in android/app/src/main/res/mipmap-*; do
+            convert ../logo.jpg -resize 192x192 "$dir/ic_launcher.png"
+            convert ../logo.jpg -resize 192x192 "$dir/ic_launcher_round.png"
+          done
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's/<uses-permission android:name="android.permission.INTERNET" \/>/<uses-permission android:name="android.permission.INTERNET" \/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" \/>\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" \/>\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" \/>\n    <queries><package android:name="com.whatsapp" \/><package android:name="com.whatsapp.w4b" \/><\/queries>/' $MANIFEST
+
+          MAIN_ACT="android/app/src/main/java/com/sajilo/mart/MainActivity.java"
+          cat << 'EOF' > $MAIN_ACT
+          package com.sajilo.mart;
+
+          import android.Manifest;
+          import android.annotation.SuppressLint;
+          import android.content.Context;
+          import android.content.pm.PackageManager;
+          import android.location.Location;
+          import android.location.LocationListener;
+          import android.location.LocationManager;
+          import android.os.Bundle;
+          import android.os.Looper;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebView;
+          import androidx.core.app.ActivityCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              private static String liveCoords = "";
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+
+                  if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                      ActivityCompat.requestPermissions(this, new String[]{
+                          Manifest.permission.ACCESS_FINE_LOCATION,
+                          Manifest.permission.ACCESS_COARSE_LOCATION
+                      }, 101);
+                  } else {
+                      startNativeGpsUpdates();
+                  }
+
+                  WebView webView = getBridge().getWebView();
+                  webView.getSettings().setJavaScriptEnabled(true);
+                  webView.getSettings().setGeolocationEnabled(true);
+
+                  webView.addJavascriptInterface(new Object() {
+                      @SuppressLint("MissingPermission")
+                      @JavascriptInterface
+                      public String getGPS() {
+                          if (!liveCoords.isEmpty()) return liveCoords;
+                          try {
+                              LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+                              Location best = null;
+                              for (String provider : lm.getProviders(true)) {
+                                  Location l = lm.getLastKnownLocation(provider);
+                                  if (l != null && (best == null || l.getAccuracy() < best.getAccuracy())) {
+                                      best = l;
+                                  }
+                              }
+                              if (best != null) {
+                                  liveCoords = best.getLatitude() + "," + best.getLongitude();
+                                  return liveCoords;
+                              }
+                          } catch (Exception e) {}
+                          return "";
+                      }
+                  }, "AndroidNativeGPS");
+          }
+
+                 @Override
+              public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+                  super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+                  if (requestCode == 101) startNativeGpsUpdates();
+              }
+
+              @SuppressLint("MissingPermission")
+              private void startNativeGpsUpdates() {
+                  try {
+                      LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+                      LocationListener listener = new LocationListener() {
+                          @Override
+                          public void onLocationChanged(Location loc) {
+                              if (loc != null) {
+                                  liveCoords = loc.getLatitude() + "," + loc.getLongitude();
+                              }
+                          }
+                      };
+                      if (lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+                          lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 2000, 1, listener, Looper.getMainLooper());
+                      }
+                      if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+                          lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 2000, 1, listener, Looper.getMainLooper());
+                      }
+                  } catch (Exception e) {}
+              }
+          }
+          EOF
+
+          HOST="sajilo-mart.sameerkhan7980ssss.workers.dev"
+          REPO="sajilo-mart"
+          LIVE_URL="https://${HOST}/"
+          cat << EOF > capacitor.config.json
+          {
+            "appId": "com.sajilo.mart",
+            "appName": "SAJILO MART",
+            "webDir": "www",
+            "server": {
+              "url": "$LIVE_URL",
+              "cleartext": true,
+              "allowNavigation": ["$HOST", "*.google.com", "wa.me", "https://whatsapp.com"]
+            }
+          }
+          EOF
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd sajilo-app/android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload SAJILO MART APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SAJILO-MART-APK
+          path: sajilo-app/android/app/build/outputs/apk/debug/app-debug.apk
