@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sajilo Mart - India</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  
+  
+  <style>
+    :root {
+      --primary: #7d0a0e;
+      --primary-dark: #4f0508;
+      --primary-light: #fbeae4;
+      --bg: #faf0e6;
+      --card: #ffffff;
+      --text: #16211a;
+      --muted: #637369;
+      --border: #dce6df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+
+    #splashScreen {
+      position: fixed; inset: 0; background: linear-gradient(180deg, #fbeae4 0%, #ffffff 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; pointer-events: none; animation: fadeOutSplash 0.6s ease 1.6s forwards;
+    }
+    @keyframes fadeOutSplash { to { opacity: 0; visibility: hidden; } }
+    .splash-logo {
+      width: 135px; height: 135px; border-radius: 28px; object-fit: cover;
+      border: 3px solid var(--primary); box-shadow: 0 10px 28px rgba(21, 102, 52, 0.22);
+    }
+    #splashScreen h2 { margin-top: 16px; color: var(--primary); font-size: 24px; font-weight: 800; }
+    #splashScreen p { color: var(--muted); font-size: 13px; margin-top: 4px; font-weight: 600; }
+
+    .header { background: linear-gradient(180deg, #e5f3ea 0%, #faf0e6 100%); padding: 16px 16px 12px; border-bottom: 1px solid var(--border); }
+    .brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .brand-logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #fff; flex-shrink: 0; }
+    .brand-info h1 { font-size: 18px; font-weight: 800; color: #132018; }
+    .brand-meta { font-size: 12px; color: var(--muted); margin-top: 3px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .search-box { position: relative; margin-top: 10px; }
+    .search-box input { width: 100%; padding: 11px 14px 11px 38px; border: 1.5px solid #cbd5e1; border-radius: 12px; background: #f8fafc; font-size: 14px; color: #111827; outline: none; }
+    .search-box span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; }
+    .status-banner { display: none !important; }
+    
+    .categories { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; scrollbar-width: none; }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn { padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border); background: #fff; color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .cat-btn.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+
+    .menu-list { padding: 4px 16px; display: flex; flex-direction: column; gap: 11px; max-width: 540px; margin: 0 auto; }
+    .item-card { background: var(--card); border-radius: 14px; padding: 14px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03); }
+    .item-info { flex: 1; }
+    .item-info h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .item-info p { font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-bottom: 8px; }
+    .price-row { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+    .rating { font-size: 12px; color: #d97706; font-weight: 700; }
+
+    .add-btn { background: var(--primary); color: #fff; border: none; padding: 8px 15px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .qty-control { display: flex; align-items: center; gap: 8px; background: var(--primary-light); border: 1px solid var(--primary); border-radius: 8px; padding: 5px 9px; }
+    .qty-control button { background: none; border: none; color: var(--primary); font-size: 16px; font-weight: 800; width: 20px; cursor: pointer; }
+    .qty-control span { font-size: 13.5px; font-weight: 700; min-width: 14px; text-align: center; color: var(--primary-dark); }
+
+    .floating-cart { position: fixed; bottom: 14px; left: 16px; right: 16px; max-width: 508px; margin: 0 auto; background: var(--primary); color: #fff; padding: 14px 18px; border-radius: 14px; display: none; justify-content: space-between; align-items: center; box-shadow: 0 6px 18px rgba(21, 102, 52, 0.32); cursor: pointer; z-index: 100; }
+    .floating-cart.show { display: flex; }
+    .floating-cart strong { font-size: 14px; }
+
+    .cart-screen { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 200; overflow-y: auto; padding-bottom: 30px; }
+    .cart-screen.open { display: block; }
+    .cart-header { background: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .back-btn { background: none; border: none; font-size: 17px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; color: var(--text); }
+    .cart-logo { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--primary); }
+
+    .section-card { background: #fff; margin: 12px 16px; padding: 14px; border-radius: 14px; border: 1px solid var(--border); }
+    .section-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; color: var(--text); }
+
+    .addr-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+    .addr-tab { flex: 1; text-align: center; padding: 8px; cursor: pointer; font-size: 13px; color: var(--muted); }
+    .addr-tab.active { color: var(--primary); font-weight: 800; border-bottom: 2.5px solid var(--primary); }
+    .saved-addr-box { background: var(--primary-light); border: 1px solid #bfe0ca; border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: flex-start; }
+    .saved-tag { background: var(--primary); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+    .edit-btn { background: #fff; color: var(--primary); border: 1px solid var(--primary); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .form-group { margin-bottom: 9px; }
+    .form-group input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 13.5px; color: var(--text); outline: none; }
+    .save-check { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text); margin: 8px 0 4px; cursor: pointer; font-weight: 600; }
+
+    .gps-btn { width: 100%; margin-top: 10px; padding: 11px; background: var(--primary-light); color: var(--primary); border: 1px solid #b5dcc2; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .gps-btn.saved { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .cart-item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .cart-item-row:last-child { border-bottom: none; }
+    .bill-row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; color: var(--muted); }
+    .bill-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; color: var(--text); padding-top: 8px; border-top: 1px dashed var(--border); margin-top: 6px; }
+
+    .pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pay-card { border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 8px; text-align: center; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #fff; color: var(--text); }
+    .pay-card.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+
+    .place-order-btn { width: calc(100% - 32px); margin: 14px 16px 0; padding: 15px; background: var(--primary); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .dish-thumb { width: 76px; height: 76px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); cursor: pointer; transition: all 0.2s ease; }
+    .item-card.expanded { flex-direction: column !important; align-items: stretch !important; padding: 0 !important; border: 1.5px solid var(--primary) !important; box-shadow: 0 8px 24px rgba(21, 102, 52, 0.16); overflow: hidden; }
+    .item-card.expanded .dish-thumb { width: 100%; height: 220px; border-radius: 0; border: none; }
+    .item-card.expanded .item-info { padding: 14px 16px 16px; }
+    .item-card.expanded h3 { font-size: 18px; }
+    .variant-box { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .item-card.expanded .variant-box { background: var(--primary-light); border: 1px solid #bfe0ca; border-radius: 10px; padding: 10px 14px; margin-top: 10px; }
+/* === PROMO BANNER SLIDER === */
+.promo-slider { margin: 12px 16px 4px; position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: none; }
+.promo-track { display: flex; transition: transform 0.4s ease-in-out; }
+#promoSlider, #promoSlider * { touch-action: pan-y !important; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#promoSlider img { pointer-events: none; }
+    .promo-slide { min-width: 100%; position: relative; cursor: pointer; background: #ffffff; overflow: hidden; }
+    .promo-slide img { width: 100% !important; height: auto !important; max-height: 235px !important; object-fit: fill !important; display: block !important; }
+    
+.promo-cta { position: absolute; bottom: 12px; left: 14px; background: var(--primary); color: #fff; border: none; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.3); cursor: pointer; }
+.promo-dots { position: absolute; bottom: 8px; right: 12px; display: flex; gap: 5px; background: rgba(0,0,0,0.35); padding: 4px 8px; border-radius: 12px; }
+.promo-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5); transition: 0.3s; }
+.promo-dot.active { width: 16px; border-radius: 4px; background: #fff; }
+    /* === 3-BUTTON BOTTOM NAVIGATION BAR === */
+    #homeScreen { padding-bottom: 84px !important; }
+    .floating-cart { bottom: 72px !important; }
+    .tastro-bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+      background: #ffffff; border-top: 1px solid #e5e7eb;
+      display: flex; justify-content: space-around; align-items: center;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06); z-index: 999;
+    }
+    .tastro-nav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: none; border: none; color: #6b7280; font-size: 11px; font-weight: 600;
+      gap: 3px; cursor: pointer; position: relative; padding: 6px 0;
+    }
+    .tastro-nav-item.active { color: #7d0a0e; font-weight: 700; }
+    .tastro-nav-badge {
+      position: absolute; top: 2px; right: calc(50% - 18px);
+      background: #7d0a0e; color: #fff; font-size: 10px; font-weight: 700;
+      min-width: 16px; height: 16px; border-radius: 99px;
+      display: none; align-items: center; justify-content: center; padding: 0 4px;
+    }
+    #cartScreen { padding-bottom: 115px !important; }
+    .status-banner, #timeBanner { display: none !important; }
+    .promo-slider { margin-top: 8px !important; }
+    
+  </style>
+</head>
+<body>
+
+  <div id="splashScreen">
+    <img src="logo.jpg" alt="Sajilo Mart" class="splash-logo" />
+    <h2>SAJILO MART</h2>
+    <p>📍 Dubai • Fast Home Delivery</p>
+  </div>
+
+  <div id="homeScreen">
+    <div class="header">
+      <div class="brand-row">
+        <img src="logo.jpg" alt="Sajilo Mart" class="brand-logo" />
+        <div class="brand-info">
+          <h1>SAJILO MART</h1>
+          <div class="brand-meta">
+            <span>📍 Dubai</span> • <span>🕒 30–40 mins</span> • <span>Delivery</span>
+          </div>
+          <button onclick="openLastOrderModal(false)" style="display:none;"></button>
+        </div>
+      </div>
+      <div class="search-box" style="display:flex;align-items:center;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 14px;margin-top:10px;gap:8px;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <span style="position:static;transform:none;font-size:15px;color:#64748b;">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search beauty, cream, vegetables..." oninput="filterMenu()" style="border:none !important;background:transparent !important;outline:none;width:100%;font-size:14px;color:#111827;padding:0 !important;" />
+        <div id="clearSearchBtn" onclick="clearSearch()" style="display:none;cursor:pointer;font-size:14px;color:#64748b;font-weight:700;">✕</div>
+      </div>
+      
+      
+
+      
+    </div>
+    <div class="promo-slider" id="promoSlider">
+    <div class="promo-track" id="promoTrack"></div>
+    <div class="promo-dots" id="promoDots"></div>
+    </div>
+    
+    <div class="status-banner" id="timeBanner">
+    </div>
+
+        <div class="categories" id="categoryBar">
+      <button class="cat-btn active" onclick="selectCategory('All', this)">All Items</button>
+        </div>
+
+    <div class="menu-list" id="menuList"></div>
+
+    <div class="floating-cart" id="floatingCart" onclick="openCart()">
+      <strong id="cartSummaryText">🛒 0 Items | AED 0</strong>
+      <strong>View Cart →</strong>
+      </div>
+    <!-- 📱 3-BUTTON BOTTOM NAVIGATION BAR -->
+    <div class="tastro-bottom-nav" id="tastroBottomNav">
+      <button type="button" class="tastro-nav-item active" id="navTab_home" onclick="switchBottomTab('home')">
+        <span style="font-size:18px;">🏠</span>
+        <span>Home</span>
+      </button>
+      <button type="button" class="tastro-nav-item" id="navTab_order" onclick="switchBottomTab('order')">
+        <span style="font-size:18px;">🧾</span>
+        <span>My Order</span>
+      </button>
+      <button type="button" class="tastro-nav-item" id="navTab_cart" onclick="switchBottomTab('cart')">
+        <span style="font-size:18px;">🛒</span>
+        <span class="tastro-nav-badge" id="navCartBadge">0</span>
+        <span>Cart</span>
+      </button>
+    </div>
+   </div>
+
+  <div class="cart-screen" id="cartScreen">
+        <div class="cart-header">
+      <button class="back-btn" onclick="closeCart()">← Your Cart</button>
+      <img src="logo.jpg" alt="Sajilo Mart" class="cart-logo" />
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">📍 Delivery Address <span style="font-weight:400;color:var(--muted);font-size:12px;">(India)</span></div>
+
+      <div id="addrTabs" class="addr-tabs" style="display:none;">
+        <div id="tabSaved" class="addr-tab active" onclick="switchAddrMode('saved')">Saved Address</div>
+        <div id="tabNew" class="addr-tab" onclick="switchAddrMode('new')">+ New Address</div>
+      </div>
+
+      <div id="savedAddrCard" class="saved-addr-box" style="display:none;">
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <span class="saved-tag">SAVED</span>
+            <strong id="dispName" style="font-size:14px;"></strong>
+          </div>
+          <div id="dispPhone" style="font-size:12.5px;color:var(--muted);margin-bottom:2px;"></div>
+          <div id="dispFullAddr" style="font-size:12.5px;color:var(--text);"></div>
+        </div>
+        <button type="button" class="edit-btn" onclick="switchAddrMode('new')">Edit</button>
+      </div>
+
+      <div id="newAddrForm">
+        <div class="form-group"><input type="text" id="custName" placeholder="Customer Name *" /></div>
+        <div class="form-group"><input type="tel" id="custPhone" placeholder="Mobile Number (e.g. 0559655831) *" /></div>
+        <div class="form-group"><input type="text" id="custArea" placeholder="Area Name (e.g. Sector / Colony) *" /></div>
+        <div class="form-group"><input type="text" id="custBuilding" placeholder="Building Name / Number (e.g. Sikka 6) *" /></div>
+        <div class="form-group"><input type="text" id="custRoom" placeholder="Room / Villa / Flat Number *" /></div>
+        <label class="save-check">
+          <input type="checkbox" id="saveAddrCheck" checked /> Save this address for next time
+        </label>
+      </div>
+
+    <button type="button" class="gps-btn" id="gpsBtn" onclick="instantPinLocation(this)">📍 Attach Current Location Pin (GPS)</button>
+    </div>
+
+     <div class="section-card" id="cartItemsContainer"></div>
+
+    <!-- 🎟️ TASTRO SMART PROMO CARD -->
+    <div class="section-card" id="tastroPromoBox" style="display:none; border:1.5px dashed #7d0a0e; background:#f0fdf4;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span style="font-size:16px;">🎟️</span>
+          <strong style="font-size:15px; color:#7d0a0e;">Apply Promo Code</strong>
+        </div>
+        <span id="promoBadgeText" style="background:#7d0a0e; color:#fff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px;">OFFER</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input id="promoInput" type="text" placeholder="Enter Promo Code" style="flex:1; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-weight:700; text-transform:uppercase;">
+        <button type="button" id="promoApplyBtn" onclick="applyPromoCode(false)" style="padding:10px 16px; background:#7d0a0e; color:#fff; border:none; border-radius:10px; font-weight:700;">Apply</button>
+      </div>
+      <div id="promoStatusMsg" style="margin-top:8px; font-size:12px; padding:6px 10px; border-radius:8px; background:#dcfce7; color:#166534;">
+        Enter promo code for instant discount
+      </div>
+    </div>
+    
+    
+      <div class="section-card">
+      <div class="bill-row"><span>Subtotal:</span><span id="subTotalText">AED 0</span></div>
+      <div class="bill-row" id="promoBillRow" style="display:none; color:#166534; font-weight:600;"><span>Promo Discount:</span><span id="promoDiscountVal">-AED 0</span></div>
+      <div class="bill-row"><span>VAT (5%):</span><span id="gstText">AED 0</span></div>
+      <div class="bill-row"><span>Delivery Charge:</span><span id="deliveryFeeText">AED 5</span></div>
+      <div class="bill-total"><span>Grand Total:</span><span id="grandTotalText">AED 0</span></div>
+    </div>
+    <!-- SUGGESTIONS & QUICK INSTRUCTIONS BOX -->
+    <div class="section-card">
+      <div class="section-title">📝 Cooking & Delivery Instructions</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <button type="button" onclick="toggleChip(this, 'Don\'t ring doorbell')" style="padding:6px 10px; border-radius:16px; border:1px solid #bfe0ca; background:#fbeae4; color:#4f0508; font-size:12px; font-weight:600; cursor:pointer;">🔕 Don't ring doorbell</button>
+        <button type="button" onclick="toggleChip(this, 'Less Spicy')" style="padding:6px 10px; border-radius:16px; border:1px solid #bfe0ca; background:#fbeae4; color:#4f0508; font-size:12px; font-weight:600; cursor:pointer;">🌶️ Less Spicy</button>
+        <button type="button" onclick="toggleChip(this, 'Extra Garlic Sauce')" style="padding:6px 10px; border-radius:16px; border:1px solid #bfe0ca; background:#fbeae4; color:#4f0508; font-size:12px; font-weight:600; cursor:pointer;">🧄 Extra Garlic Sauce</button>
+        <button type="button" onclick="toggleChip(this, 'Call on arrival')" style="padding:6px 10px; border-radius:16px; border:1px solid #bfe0ca; background:#fbeae4; color:#4f0508; font-size:12px; font-weight:600; cursor:pointer;">📞 Call on arrival</button>
+      </div>
+      <textarea id="orderNotes" rows="2" placeholder="Any cooking suggestion or delivery note... (e.g. Leave at door, extra tissue)" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:9px; font-size:13px; color:var(--text); outline:none; resize:none;"></textarea>
+    </div>
+    <div class="section-card">
+      <div class="section-title">💳 Payment Method</div>
+      <div class="pay-options">
+        <div class="pay-card selected" onclick="selectPayment('COD', this)">
+          <div style="font-size:20px;margin-bottom:4px;">💵</div>
+          <div>Cash on Delivery (COD)</div>
+        </div>
+        <div class="pay-card" id="upiCard" onclick="selectPayment('UPI', this)">
+          <div style="font-size:20px;margin-bottom:4px;">💳</div>
+          <div>Pay Online</div>
+        </div>
+      </div>
+      <div id="upiBox" style="display:none;text-align:center;margin-top:14px">
+        <b id="upiAmt"></b>
+        <a id="upiLink" style="display:block;background:#8f1216;color:#fff;padding:14px;border-radius:12px;font-weight:700;text-decoration:none">💳 Pay Online</a>
+        <input id="utr" inputmode="numeric" maxlength="12" placeholder="Enter 12 digit UTR after payment" style="width:100%;box-sizing:border-box;margin-top:10px;padding:13px;border:1px solid #ccc;border-radius:12px;font-size:16px">
+      </div>
+    </div>
+
+    <button class="place-order-btn" id="placeOrderBtn" onclick="placeOrder()">
+      ✅ Place Order (AED 0)
+    </button>
+  </div>
+    <script>
+    const RESTAURANT_WHATSAPP = "971558107469";
+    const RESTAURANT_NAME = "Sajilo Mart";
+    var DELIVERY_FEE = 0;
+    var GST_RATE = 0.05;
+// ========================================================
+// 🎟️ TASTRO 2-BOX SMART PROMO + 3-LAYER PHONE LOCK ENGINE
+// ========================================================
+var PROMO_SYSTEM = "ON";         // [ BOX 1 ] "ON" = Chalu | "OFF" = App se gayab
+var PROMO_CODE   = "CHUT10";   // [ BOX 2 ] Koi bhi naam + % number (e.g. SAMEER10, GEMINI50)
+
+// 1. Code ke aakhiri number se automatic % nikalna
+function getPercentFromCode(codeStr) {
+  const match = String(codeStr).trim().match(/(\d+)$/);
+  if (!match) return 0;
+  const pct = parseInt(match[1], 10);
+  return (pct > 0 && pct <= 90) ? pct : 0;
+}
+
+// 2. Hardware Fingerprint (GPU + Screen + CPU + Timezone) se permanent Phone ID banana
+function getHardwareDeviceID() {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+    const debugInfo = gl ? gl.getExtension("WEBGL_debug_renderer_info") : null;
+    const gpu = debugInfo ? gl.getParameter(debugInfo.UNMASKED_RENDER_WEBGL) : "no-gpu";
+    const raw = [
+      gpu,
+      screen.width + "x" + screen.height,
+      window.devicePixelRatio || 1,
+      navigator.hardwareConcurrency || 2,
+      Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"
+    ].join("|");
+    let hash = 0;
+    for (let i = 0; i < raw.length; i++) {
+      hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+      hash |= 0;
+    }
+    return "DEV-" + Math.abs(hash).toString(16).toUpperCase();
+  } catch (e) {
+    return "DEV-FALLBACK";
+  }
+}
+
+const CURRENT_DEVICE_ID = getHardwareDeviceID();
+let activePromoPercent = 0;
+let activePromoDiscount = 0;
+let appliedPromoCode = "";
+
+// 3. Active Campaign Lock (Current PROMO_CODE tab tak block rahega jab tak naya code issue na ho)
+function isPhonePromoLocked(phone = "", codeToCheck = "") {
+  const activeCode = String(PROMO_CODE || "").trim().toUpperCase();
+  const target = String(codeToCheck || activeCode).trim().toUpperCase();
+  if (!activeCode || target !== activeCode) return false;
+
+  const lockState = JSON.parse(localStorage.getItem("tastro_active_promo_lock") || "null");
+  if (!lockState || lockState.code !== activeCode) return false;
+
+  if (lockState.localUsed) return true;
+  if ((lockState.devices || []).includes(CURRENT_DEVICE_ID)) return true;
+  if (phone) {
+    const cleanPhone = String(phone).replace(/\D/g, "");
+    if (cleanPhone && (lockState.phones || []).includes(cleanPhone)) return true;
+  }
+  return false;
+}
+
+      function lockPhonePromo(phone = "") {
+  const activeCode = String(PROMO_CODE || "").trim().toUpperCase();
+  if (!activeCode) return;
+
+  let lockState = JSON.parse(localStorage.getItem("tastro_active_promo_lock") || "null");
+  if (!lockState || lockState.code !== activeCode) {
+    lockState = { code: activeCode, devices: [], phones: [], localUsed: false };
+  }
+
+  lockState.localUsed = true;
+  if (!lockState.devices.includes(CURRENT_DEVICE_ID)) {
+    lockState.devices.push(CURRENT_DEVICE_ID);
+  }
+  if (phone) {
+    const cleanPhone = String(phone).replace(/\D/g, "");
+    if (cleanPhone && !lockState.phones.includes(cleanPhone)) {
+      lockState.phones.push(cleanPhone);
+    }
+  }
+  localStorage.setItem("tastro_active_promo_lock", JSON.stringify(lockState));
+}
+
+   function initPromoBox() {
+  const box = document.getElementById("tastroPromoBox");
+  if (!box) return;
+
+  const sysMode = String(PROMO_SYSTEM || "").trim().toUpperCase();
+  const targetCode = String(PROMO_CODE || "").trim().toUpperCase();
+  const autoPct = getPercentFromCode(targetCode);
+
+  if (sysMode !== "ON" || !targetCode || autoPct <= 0) {
+    box.style.display = "none";
+    activePromoPercent = 0;
+    activePromoDiscount = 0;
+    appliedPromoCode = "";
+    return;
+  }
+
+  const prevLock = JSON.parse(localStorage.getItem("tastro_active_promo_lock") || "null");
+  if (prevLock && prevLock.code !== targetCode) {
+    localStorage.removeItem("tastro_active_promo_lock");
+  }
+
+  box.style.display = "block";
+  const badge = document.getElementById("promoBadgeText");
+  if (badge) badge.innerText = `UP TO ${autoPct}% OFF`;
+
+  const input = document.getElementById("promoInput");
+  const msg = document.getElementById("promoStatusMsg");
+  const btn = document.getElementById("promoApplyBtn");
+  if (!input || !msg || !btn) return;
+
+          // Agar customer ne is phone par ye code pehle use kar liya hai
+  if (isPhonePromoLocked("", targetCode)) {
+    box.style.background = "#ffffff";
+    box.style.border = "1px solid #e2e8f0";
+    input.value = "";
+    input.disabled = true;
+    input.placeholder = "Offer Already Used on This Phone";
+    btn.disabled = true;
+    btn.innerText = "Used";
+    btn.style.background = "#9ca3af";
+    msg.innerHTML = `ℹ️ Promo <b>${targetCode}</b> has already been used on this phone.`;
+    msg.style.background = "#f3f4f6";
+    msg.style.color = "#4b5563";
+    activePromoPercent = 0;
+    activePromoDiscount = 0;
+    appliedPromoCode = "";
+    return;
+  }
+
+  // Agar customer ne sahi code Apply kiya hai toh green state banaye rakho
+  if (appliedPromoCode === targetCode && activePromoPercent > 0) {
+    box.style.background = "#f0fdf4";
+    box.style.border = "1.5px dashed #7d0a0e";
+    btn.disabled = false;
+    btn.innerText = "Applied ✓";
+    btn.style.background = "#7d0a0e";
+    msg.style.background = "#dcfce7";
+    msg.style.color = "#166534";
+    msg.innerHTML = `🎉 <b>${activePromoPercent}% OFF</b> (${targetCode}) applied!`;
+    return;
+  }
+
+  // Agar abhi-abhi galat code ka error aaya hai toh use mat mitao!
+  if (msg.dataset.hasError === "1") {
+    box.style.background = "#fef2f2";
+    box.style.border = "1.5px solid #ef4444";
+    return;
+  }
+
+  // Default Clean White State (Khali input + Apply button)
+  box.style.background = "#ffffff";
+  box.style.border = "1px solid #e2e8f0";
+  input.disabled = false;
+  if (input.value.trim().toUpperCase() === targetCode && !appliedPromoCode) {
+    input.value = "";
+  }
+  input.placeholder = "Enter Promo Code";
+  btn.disabled = false;
+  btn.innerText = "Apply";
+  btn.style.background = "#7d0a0e";
+  msg.style.background = "#f8fafc";
+  msg.style.color = "#64748b";
+  msg.innerHTML = "Enter promo code from offer banner for instant discount";
+}
+      function applyPromoCode(isAuto = false) {
+  if (String(PROMO_SYSTEM || "").trim().toUpperCase() !== "ON") return;
+  const box = document.getElementById("tastroPromoBox");
+  const input = document.getElementById("promoInput");
+  const msg = document.getElementById("promoStatusMsg");
+  const btn = document.getElementById("promoApplyBtn");
+  if (!input || !msg || !btn) return;
+
+  const enteredCode = input.value.trim().toUpperCase();
+  const targetCode = String(PROMO_CODE || "").trim().toUpperCase();
+  const autoPct = getPercentFromCode(targetCode);
+
+  if (!enteredCode || enteredCode !== targetCode || autoPct <= 0) {
+    appliedPromoCode = "";
+    activePromoPercent = 0;
+    activePromoDiscount = 0;
+    msg.dataset.hasError = "1";
+    if (box) {
+      box.style.background = "#fef2f2";
+      box.style.border = "1.5px solid #ef4444";
+    }
+    btn.innerText = "Apply";
+    btn.style.background = "#7d0a0e";
+    msg.style.background = "#fee2e2";
+    msg.style.color = "#b91c1c";
+    msg.innerHTML = "❌ Invalid Promo Code! Please check offer banner.";
+    input.oninput = () => { msg.dataset.hasError = ""; };
+    if (!isAuto && typeof updateCartUI === "function") updateCartUI();
+    return;
+  }
+
+  if (isPhonePromoLocked("", targetCode)) {
+    msg.dataset.hasError = "1";
+    msg.innerHTML = "❌ Sorry! This promo code is valid once per phone.";
+    msg.style.background = "#fee2e2";
+    msg.style.color = "#b91c1c";
+    return;
+  }
+
+  // Sahi code dalne par Green + Applied ✓
+  msg.dataset.hasError = "";
+  appliedPromoCode = targetCode;
+  activePromoPercent = autoPct;
+  if (box) {
+    box.style.background = "#f0fdf4";
+    box.style.border = "1.5px dashed #7d0a0e";
+  }
+  btn.innerText = "Applied ✓";
+  btn.style.background = "#7d0a0e";
+  msg.style.background = "#dcfce7";
+  msg.style.color = "#166534";
+  msg.innerHTML = `🎉 <b>${activePromoPercent}% OFF</b> (${targetCode}) applied!`;
+  if (!isAuto && typeof updateCartUI === "function") updateCartUI();
+      } 
+
+
+      
+       // === TASTRO TURBO ZERO-LAG ENGINE (0ms TAP + INSTANT ORDER) ===
+  (function initTurboEngine() {
+    // 1. Zero-Delay Instant Touch & GPU Boost
+    const turboStyle = document.createElement("style");
+    turboStyle.innerHTML = `
+      * { -webkit-tap-highlight-color: transparent !important; touch-action: manipulation !important; }
+      button, .cat-btn, .qty-btn, .add-btn, .gps-btn {
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.05s ease !important;
+      }
+      button:active { transform: scale(0.95) !important; }
+      .menu-item, .food-card {
+        content-visibility: auto;
+        contain-intrinsic-size: 110px;
+        will-change: transform;
+      }
+    `;
+    document.head.appendChild(turboStyle);
+
+    // 2. Non-Blocking Background Fetch (Order dabate hi 0ms confirm, server background me chalega)
+    const _origFetch = window.fetch;
+    window.fetch = function(url, options) {
+      if (typeof url === "string" && (url.includes("telegram.org") || url.includes("https://google.com"))) {
+        if (options && options.body && navigator.sendBeacon) {
+          try {
+            // Background fire-and-forget: UI ek millisecond bhi nahi rukega
+            _origFetch(url, { ...options, keepalive: true }).catch(() => {});
+            return Promise.resolve(new Response(JSON.stringify({ ok: true, status: "instant" })));
+          } catch (e) {}
+        }
+      }
+      return _origFetch.apply(this, arguments);
+    };
+
+    // 3. Auto Memory & Storage Guard (5 saal baad bhi RAM full nahi hogi)
+    setInterval(() => {
+      try {
+        const hist = JSON.parse(localStorage.getItem("order_history") || "[]");
+        if (hist.length > 5) localStorage.setItem("order_history", JSON.stringify(hist.slice(0, 5)));
+      } catch (e) {}
+    }, 15000);
+  })();
+
+
+
+
+      
+     // === SON OF SWAAD EXACT MILLISECOND GPS ENGINE ===
+  window.finalGpsLink = "";
+
+  function setFinalLocation(lat, lng) {
+    const la = Number(lat);
+    const ln = Number(lng);
+    if (!Number.isFinite(la) || !Number.isFinite(ln) || Math.abs(la) > 90 || Math.abs(ln) > 180) return;
+
+    const exactMapUrl = "https://www.google.com/maps?q=" + la.toFixed(6) + "," + ln.toFixed(6);
+    userLocationLink = exactMapUrl;
+    window.finalGpsLink = exactMapUrl;
+
+    const btn = document.getElementById("gpsBtn");
+    if (btn) {
+      btn.classList.add("saved");
+      btn.innerText = "✅ Location Attached";
+      btn.disabled = false;
+    }
+  }
+
+     function instantPinLocation(btn, done) {
+    btn = btn || document.getElementById("gpsBtn");
+    btn.innerText = "⏳ Detecting...";
+    function ok(a, b) { setFinalLocation(a, b); if (done) done(); }
+    function no(err) {
+      btn.innerText = "📍 Location ON karke dobara tap karein";
+      if (err && err.code === 1) alert("Please allow Location permission for this app in phone Settings.");
+      if (done) done();
+    }
+    if (window.AndroidNativeGPS) {
+      var c = window.AndroidNativeGPS.getGPS();
+      if (c && c.indexOf(",") > 0) { var p = c.split(","); ok(p[0], p[1]); return; }
+    }
+    if (!navigator.geolocation) { no(); return; }
+    function get(high, fail) {
+      navigator.geolocation.getCurrentPosition(function(pos) { ok(pos.coords.latitude, pos.coords.longitude); },
+        fail, { enableHighAccuracy: high, timeout: 15000, maximumAge: 30000 });
+    }
+    get(true, function(e) { if (e.code === 1) no(e); else get(false, no); });
+  }
+
+// Cart khulte hi aur load hote hi Promo Box ko auto-sync karna
+document.addEventListener("DOMContentLoaded", initPromoBox);
+setTimeout(initPromoBox, 300);
+if (typeof updateCartUI === "function") {
+  const _origUpdateCartUI = updateCartUI;
+  updateCartUI = function(...args) {
+    _origUpdateCartUI.apply(this, args);
+    initPromoBox();
+  };
+  }
+      
+      
+      
+
+      
+        const menuData = [
+          
+      ];
+      
+
+    let cart = {}, currentCategory = "All", selectedPayment = "COD", userLocationLink = "", cachedLat = "", cachedLng = "";
+
+    
+
+        function isBreakfastWindow() {
+      const h = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" })).getHours();
+      return h >= 3 && h < 11;
+    }
+
+    function checkBreakfastTime() {}
+
+    function selectCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu();
+    }
+
+        function findVariant(id) {
+      for (let d of menuData) {
+        if (d.variants) {
+          for (let v of d.variants) {
+            if (v.id == id) return { ...v, dishName: d.name, cat: d.cat };
+          }
+        }
+      }
+      return null;
+    }
+
+        let expandedDishName = null;
+
+    function toggleDishExpand(dishName) {
+      expandedDishName = (expandedDishName === dishName) ? null : dishName;
+      renderMenu();
+    }
+
+    // GitHub se photo na aaye to site wali photo try karo, phir logo
+    function dairahImgFail(img) {
+      const s = img.getAttribute("src") || "";
+      if (s.indexOf("raw.githubusercontent.com") > -1) { img.src = s.split("/").pop(); return; }
+      img.onerror = null;
+      img.src = "logo.jpg";
+    }
+
+    function renderMenu() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const list = document.getElementById("menuList");
+      const breakfastAllowed = isBreakfastWindow();
+      list.innerHTML = "";
+    const clrBtn = document.getElementById("clearSearchBtn");
+  if (clrBtn) clrBtn.style.display = q ? "block" : "none";
+  window.filterMenu = renderMenu;
+  window.clearSearch = function() {
+    const inp = document.getElementById("searchInput");
+    if (inp) inp.value = "";
+    currentCategory = "All";
+    document.querySelectorAll(".cat-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+    renderMenu();
+  };
+
+
+      menuData
+        .filter(i => breakfastAllowed ? true : i.cat !== "Breakfast")
+        .filter(i => q ? (i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q)) : (currentCategory === "All" || i.cat === currentCategory))
+        .forEach(item => {
+          const isExpanded = expandedDishName === item.name;
+          const safeName = item.name.replace(/'/g, "\\'");
+          let variantsHtml = "";
+
+                    if (item.variants && item.variants.length > 0) {
+            const visibleVariants = isExpanded ? item.variants : [item.variants[item.variants.length - 1]];
+
+            visibleVariants.forEach(v => {
+              const qty = cart[v.id] || 0;
+              variantsHtml += `
+                <div class="variant-box" onclick="event.stopPropagation()">
+                  <div>
+                    <span style="font-size:13px; font-weight:700; color:var(--text);">${v.label}</span>
+                    <span style="font-size:14.5px; font-weight:800; color:var(--primary-dark); margin-left:8px;">AED ${v.price}</span>
+                  </div>
+                  <div>
+                    ${qty === 0
+                      ? `<button class="add-btn" onclick="updateQty(${v.id}, 1)">+ ADD</button>`
+                      : `<div class="qty-control">
+                          <button onclick="updateQty(${v.id}, -1)">−</button>
+                          <span>${qty}</span>
+                          <button onclick="updateQty(${v.id}, 1)">+</button>
+                        </div>`
+                    }
+                  </div>
+                </div>`;
+            });
+                    }
+          
+
+          list.innerHTML += `
+            <div class="item-card ${isExpanded ? 'expanded' : ''}" style="display:flex; gap:12px; align-items:flex-start;" onclick="toggleDishExpand('${safeName}')">
+              <img src="${item.img || 'logo.jpg'}" onerror="dairahImgFail(this)" alt="${item.name}" class="dish-thumb" />
+              <div class="item-info" style="flex:1; min-width:0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <h3 style="margin:0; cursor:pointer;">${item.name}</h3>
+                  <span class="rating" style="flex-shrink:0;">★ ${item.rating}</span>
+                </div>
+                <p style="margin:4px 0 2px;">${item.desc}</p>
+                ${variantsHtml}
+              </div>
+            </div>`;
+        });
+    }
+      
+
+      function updateQty(id, change) {
+  if (!id || !findVariant(id)) return;
+  cart[id] = (cart[id] || 0) + change;
+  if (cart[id] <= 0) delete cart[id];
+  renderMenu();
+  updateCartUI();
+    }
+      
+
+    function updateCartUI() {
+      let totalItems = 0, subTotal = 0;
+      const container = document.getElementById("cartItemsContainer");
+      if (container) container.innerHTML = "";
+      Object.keys(cart).forEach(id => {
+        const item = findVariant(id), qty = cart[id];
+        if (!item) return;
+        totalItems += qty; subTotal += item.price * qty;
+        if (container) {
+          container.innerHTML += `<div class="cart-item-row"><div><div style="font-size:14px;font-weight:700;">${item.dishName} (${item.label})</div><div style="font-size:13px;color:var(--primary-dark);font-weight:600;">AED ${item.price * qty}</div></div><div class="qty-control"><button onclick="updateQty(${id}, -1)">−</button><span>${qty}</span><button onclick="updateQty(${id}, 1)">+</button></div></div>`;
+        }
+      });
+
+      const navBadge = document.getElementById("navCartBadge") || document.querySelector(".nav-badge, .cart-badge, #cartBadge");
+      if (navBadge) {
+      if (totalItems > 0) {
+      navBadge.innerText = totalItems;
+      navBadge.style.display = "flex";
+    } else {
+      navBadge.innerText = "0";
+      navBadge.style.display = "none";
+    }
+  }
+
+  const bar = document.getElementById("floatingCartBar");
+  if (bar) {
+    if (totalItems > 0) {
+      bar.style.display = "flex";
+      bar.classList.add("show");
+      document.getElementById("cartSummaryText").innerText = `${totalItems} Item${totalItems > 1 ? "s" : ""} | AED ${subTotal}`;
+    } else {
+      bar.style.display = "none";
+      bar.classList.remove("show");
+      closeCart();
+    }
+  }
+      
+
+        activePromoDiscount = (PROMO_SYSTEM.toUpperCase() === "ON" && appliedPromoCode && !isPhonePromoLocked())
+    ? Math.round((subTotal * activePromoPercent) / 100)
+    : 0;
+  const discountedSub = subTotal - activePromoDiscount;
+  const gst = Math.round(discountedSub * GST_RATE);
+  const grandTotal = discountedSub + gst + DELIVERY_FEE;
+
+  const promoRow = document.getElementById("promoBillRow");
+  if (promoRow) {
+    if (activePromoDiscount > 0) {
+      promoRow.style.display = "flex";
+      document.getElementById("promoDiscountVal").innerText = `-AED ${activePromoDiscount} (${activePromoPercent}%)`;
+    } else {
+      promoRow.style.display = "none";
+    }
+  }
+
+  document.getElementById("subTotalText").innerText = `AED ${subTotal}`;
+  document.getElementById("gstText").innerText = `AED ${gst}`;
+  document.getElementById("deliveryFeeText").innerText = DELIVERY_FEE === 0 ? "FREE" : `AED ${DELIVERY_FEE}`;
+  document.getElementById("grandTotalText").innerText = `AED ${grandTotal}`;
+  document.getElementById("placeOrderBtn").innerText = `Place Order (AED ${grandTotal})`;
+  }  
+
+      
+
+
+
+    function openCart() { document.getElementById("cartScreen").classList.add("open"); initPromoBox(); }
+    function closeCart() { document.getElementById("cartScreen").classList.remove("open"); }
+
+    function selectPayment(method, el) {
+      selectedPayment = method;
+      document.querySelectorAll(".pay-card").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+    }
+
+    function loadSavedAddress() {
+  const saved = JSON.parse(localStorage.getItem("dairah_saved_addr") || "null");
+  // Cart khulte waqt Location hamesha reset rahegi jab tak customer khud tap na kare!
+  userLocationLink = "";
+  const gpsBtn = document.getElementById("gpsBtn");
+  if (gpsBtn) {
+    gpsBtn.classList.remove("saved");
+    gpsBtn.innerText = "📍 Attach Current Location";
+  }
+
+      if (saved && saved.name) {
+    document.getElementById("addrTabs").style.display = "flex";
+    document.getElementById("dispName").innerText = saved.name;
+    document.getElementById("dispPhone").innerText = saved.phone;
+    document.getElementById("dispFullAddr").innerText = `${saved.area}, ${saved.building}, Room/Villa: ${saved.room}`;
+    document.getElementById("custName").value = saved.name;
+    document.getElementById("custPhone").value = saved.phone;
+    document.getElementById("custArea").value = saved.area;
+    document.getElementById("custBuilding").value = saved.building;
+    document.getElementById("custRoom").value = saved.room;
+    switchAddrMode("saved");
+  } else {
+    document.getElementById("addrTabs").style.display = "none";
+    switchAddrMode("new");
+  }
+}
+
+function switchAddrMode(mode) {
+  const s = mode === "saved";
+  document.getElementById("savedAddrCard").style.display = s ? "flex" : "none";
+  document.getElementById("newAddrForm").style.display = s ? "none" : "block";
+  document.getElementById("tabSaved").classList.toggle("active", s);
+  document.getElementById("tabNew").classList.toggle("active", !s);
+}
+
+
+function setFinalLocation(lat, lng) {
+  const la = Number(lat);
+  const ln = Number(lng);
+
+  if (!Number.isFinite(la) || !Number.isFinite(ln) ||
+      Math.abs(la) > 90 || Math.abs(ln) > 180) {
+    return;
+  }
+
+  const link =
+    "https://www.google.com/maps?q=" +
+    la.toFixed(6) + "," + ln.toFixed(6);
+
+  userLocationLink = link;
+  window.finalGpsLink = link;
+
+  const btn = document.getElementById("gpsBtn");
+
+  if (btn) {
+    btn.classList.add("saved");
+    btn.innerText = "✅ Current Location Attached!";
+    btn.disabled = false;
+  }
+}
+
+
+
+     function toggleChip(btn, text) {
+      const box = document.getElementById("orderNotes");
+      if (!box) return;
+      let current = box.value.trim();
+      if (current.includes(text)) {
+        box.value = current.replace(text, "").replace(/,\s*,/g, ",").replace(/^,|,$/g, "").trim();
+        btn.style.background = "#fbeae4";
+        btn.style.color = "#4f0508";
+      } else {
+        box.value = current ? current + ", " + text : text;
+        btn.style.background = "#7d0a0e";
+        btn.style.color = "#fff";
+      }
+    }
+      
+   let cancelTimerInterval = null;
+
+   function placeOrder() {
+   if (Object.values(cart).reduce((a, b) => a + b, 0) <= 0) {
+    let empModal = document.getElementById("emptyCartModal");
+    if (!empModal) {
+      empModal = document.createElement("div");
+      empModal.id = "emptyCartModal";
+      empModal.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1001;display:flex;align-items:center;justify-content:center;padding:20px;";
+      empModal.innerHTML = `
+        <div style="background:#fff;width:100%;max-width:340px;border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,0.18);">
+          <div style="width:60px;height:60px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px;">🛒</div>
+          <h3 style="margin:0 0 8px;font-size:19px;font-weight:800;color:#111827;">Your Cart is Empty!</h3>
+          <p style="margin:0 0 20px;font-size:13px;color:#6b7280;line-height:1.45;">Please add some delicious items from our menu before placing an order.</p>
+          <div style="display:flex;gap:10px;">
+            <button type="button" onclick="document.getElementById('emptyCartModal').style.display='none'" style="flex:1;background:#f1f5f9;color:#334155;border:none;padding:12px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;">Close</button>
+            <button type="button" onclick="document.getElementById('emptyCartModal').style.display='none';switchBottomTab('home');" style="flex:1;background:#7d0a0e;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;">Add Items</button>
+          </div>
+        </div>`;
+      document.body.appendChild(empModal);
+    } else {
+      empModal.style.display = "flex";
+    }
+    return;
+   }
+  
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const area = document.getElementById("custArea").value.trim();
+  const building = document.getElementById("custBuilding").value.trim();
+  const room = document.getElementById("custRoom").value.trim();
+
+  if (!name || !phone || !area || !building) {
+    alert("Please fill Name, Phone, Area & Building!");
+    return;
+  }
+     
+
+
+if (!userLocationLink) {
+  alert("Please attach your current GPS location before placing your order.");
+  return;
+}
+
+
+     
+
+
+
+      if (!userLocationLink) {
+         instantPinLocation(null, function() { if (!userLocationLink) userLocationLink = "none"; placeOrder(); });
+         return;
+        }
+        if (userLocationLink === "none") userLocationLink = "";
+     
+  if (document.getElementById("saveAddrCheck").checked) {
+    localStorage.setItem("dairah_saved_addr", JSON.stringify({ name, phone, area, building, room }));
+   const keepLocLink = userLocationLink;
+  loadSavedAddress();
+  userLocationLink = keepLocLink;
+  }
+
+  let itemsList = "", subTotal = 0;
+  Object.keys(cart).forEach(id => {
+    const item = findVariant(id), qty = cart[id];
+    if (!item) return;
+    const tot = item.price * qty;
+    subTotal += tot;
+    itemsList += `${qty}x ${item.dishName} (${item.label}) - AED ${tot}\n`;
+  });
+
+  activePromoDiscount = (PROMO_SYSTEM.toUpperCase() === "ON" && appliedPromoCode && !isPhonePromoLocked(phone))
+  ? Math.round((subTotal * activePromoPercent) / 100)
+  : 0;
+  const discountedSub = subTotal - activePromoDiscount;
+  const gst = Math.round(discountedSub * GST_RATE);
+  const grandTotal = discountedSub + gst + DELIVERY_FEE;
+  const noteText = (document.getElementById("orderNotes").value || "").trim();
+  const orderId = Math.floor(1000 + Math.random() * 9000);
+  const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const fullAddr = `${area}, ${building}${room ? ', Room/Villa: ' + room : ''}`;
+
+  const payLine = selectedPayment === "COD"
+    ? `💵 CASH ON DELIVERY (Collect AED ${grandTotal})`
+    : `📲 ONLINE PAY (AED ${grandTotal}) - UTR: ${window.sosUtr}`;
+  const delLine = DELIVERY_FEE === 0 ? "FREE" : `AED ${DELIVERY_FEE}`;
+
+   const promoSlipLine = activePromoDiscount > 0 ? `\n🎟️ Promo (${appliedPromoCode} - ${activePromoPercent}%): -AED ${activePromoDiscount}` : "";
+   let msg = `New Order - Sajilo Mart (#${orderId})\nOrder Type: Home Delivery\nPayment: ${selectedPayment === "COD" ? "💵 CASH ON DELIVERY (COD)" : "📲 ONLINE PAY (verify) - Ref: " + (window.sosUtr || "-")}\n\n${itemsList}Subtotal: AED ${subTotal}${promoSlipLine}\nGST (${Math.round(GST_RATE * 1000) / 10}%): AED ${gst}\nDelivery Charge: ${delLine}\nGrand Total: AED ${grandTotal}\n\n========================\n🛵 RIDER DELIVERY SLAB\n========================\nRestaurant Name: Sajilo Mart\nOrder: ${payLine}\nCustomer Name: ${name}\nCustomer Phone: ${phone}\nArea Name: ${area}\nBuilding Name: ${building}\nRoom / Villa Number: ${room || "N/A"}\nInstructions / Note: ${noteText || "None"}${userLocationLink ? "\nMap Location Pin:\n" + userLocationLink : ""}`;
+   
+     
+  const readyAfterSec = 300 + Math.floor(Math.random() * 120);
+  const lastOrderObj = {
+    orderId, timeNow, placedAt: Date.now(), readyAfterSec,
+    cancelled: false, tgMsgId: null, name, phone, fullAddr,
+    itemsList, subTotal, gst, grandTotal, payment: selectedPayment, noteText
+  };
+  localStorage.setItem("dairah_customer_last_order", JSON.stringify(lastOrderObj));
+   lastOrderObj.cartSnapshot = Object.assign({}, cart);
+  localStorage.setItem("dairah_customer_last_order", JSON.stringify(lastOrderObj));
+  let histList = JSON.parse(localStorage.getItem("tastro_order_history") || "[]");
+  histList.unshift(lastOrderObj);
+  localStorage.setItem("tastro_order_history", JSON.stringify(histList.slice(0, 5)));
+  if (activePromoDiscount > 0) {
+    lockPhonePromo(phone);
+  }
+  
+  
+  const btn = document.getElementById("placeOrderBtn");
+  btn.innerText = "⏳ Sending Order...";
+  btn.disabled = true;
+
+  fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ msg: msg, orderId: orderId }) })
+    .then(r => r.json())
+    .then(res => {
+      if (!res.ok) throw new Error();
+      lastOrderObj.tgMsgId = res.msgId;
+      lastOrderObj.tgSig = res.sig;
+      localStorage.setItem("dairah_customer_last_order", JSON.stringify(lastOrderObj));
+      btn.disabled = false;
+      cart = {};
+      updateCartUI();
+      renderMenu();
+      const navBadge = document.getElementById("navCartBadge"); if (navBadge) { navBadge.innerText = "0"; navBadge.style.display = "none"; }
+      closeCart();
+      updateLiveOrderBanner();
+      openLastOrderModal(true);
+    })
+    .catch(() => {
+      btn.disabled = false;
+      btn.innerText = "Place Order";
+      const h = JSON.parse(localStorage.getItem("tastro_order_history") || "[]");
+      if (h.length && h[0].orderId === orderId) { h.shift(); localStorage.setItem("tastro_order_history", JSON.stringify(h)); }
+      localStorage.removeItem("dairah_customer_last_order");
+      alert("Order nahi gaya. Internet check karke dobara try karein.");
+    });
+}
+
+function switchBottomTab(tab) {
+  document.querySelectorAll(".tastro-nav-item").forEach(el => el.classList.remove("active"));
+  const activeBtn = document.getElementById("navTab_" + tab);
+  if (activeBtn) activeBtn.classList.add("active");
+
+      if (tab === "home") {
+         closeCart();
+    closeLastOrderModal();
+    const sInp = document.getElementById("searchInput");
+    if (sInp) sInp.value = "";
+    currentCategory = "All";
+    document.querySelectorAll(".cat-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+    renderMenu();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+        
+  } else if (tab === "order") {
+    closeCart();
+    openMyOrdersPage();
+    } else if (tab === "cart") {
+    closeLastOrderModal();
+    openCart();
+  }
+}
+
+function updateLiveOrderBanner() {
+  const floatBar = document.getElementById("floatingLiveOrderBar");
+  if (floatBar) floatBar.remove();
+}
+
+function reorderFromHistory(idx) {
+  const history = JSON.parse(localStorage.getItem("tastro_order_history") || "[]");
+  const ord = history[idx];
+  if (!ord || !ord.cartSnapshot) {
+    alert("Sorry, items for this older order cannot be auto-loaded.");
+    return;
+  }
+  cart = JSON.parse(JSON.stringify(ord.cartSnapshot));
+  appliedPromoCode = "";
+  activePromoDiscount = 0;
+  renderMenu();
+  updateCartUI();
+  closeLastOrderModal();
+  openCart();
+}
+  async function syncTelegramButtonClicks() {
+  try {
+    const hist = JSON.parse(localStorage.getItem("tastro_order_history") || "[]");
+    const ids = hist.filter(o => !o.cancelled && o.liveStatus !== "delivered").slice(0, 30).map(o => o.orderId);
+    if (!ids.length) return false;
+    const map = await (await fetch("/api/status?ids=" + encodeURIComponent(ids.join(",")), { cache: "no-store" })).json();
+    let changed = false;
+    hist.forEach(o => { const st = map[String(o.orderId)]; if (st && st !== o.liveStatus) { o.liveStatus = st; changed = true; } });
+    if (changed) localStorage.setItem("tastro_order_history", JSON.stringify(hist));
+    return changed;
+  } catch (e) { return false; }
+}
+
+    function openMyOrdersPage() {
+  let history = JSON.parse(localStorage.getItem("tastro_order_history") || "[]");
+  const latestSingle = JSON.parse(localStorage.getItem("dairah_customer_last_order") || "null");
+  if (latestSingle && (!history.length || history[0].orderId !== latestSingle.orderId)) {
+    history.unshift(latestSingle);
+    history = history.slice(0, 5);
+    localStorage.setItem("tastro_order_history", JSON.stringify(history));
+  }
+  syncTelegramButtonClicks().then(updated => { if (updated) openMyOrdersPage(); });
+  let modal = document.getElementById("lastOrderModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "lastOrderModal";
+    modal.style.cssText = "position:fixed;inset:0;background:#f8fafc;z-index:998;overflow-y:auto;padding:16px 16px 88px;display:block;";
+    document.body.appendChild(modal);
+  } else {
+    modal.style.cssText = "position:fixed;inset:0;background:#f8fafc;z-index:998;overflow-y:auto;padding:16px 16px 88px;display:block;";
+  }
+
+  if (!history.length) {
+    modal.innerHTML = `
+      <div style="max-width:480px;margin:0 auto;text-align:center;padding-top:80px;">
+        <div style="font-size:42px;margin-bottom:10px;">🧾</div>
+        <h3 style="margin:0 0 6px;color:#111827;">No Orders Yet</h3>
+        <p style="font-size:13px;color:#6b7280;margin-bottom:18px;">Your last 5 orders will appear here automatically.</p>
+        <button onclick="switchBottomTab('home')" style="background:#7d0a0e;color:#fff;border:none;padding:12px 24px;border-radius:12px;font-weight:700;cursor:pointer;">Explore Menu</button>
+      </div>`;
+    return;
+  }
+
+  let cardsHtml = "";
+  history.forEach((ord, idx) => {
+    const elapsedSec = Math.floor((Date.now() - ord.placedAt) / 1000);
+    const readyLimit = ord.readyAfterSec || 360;
+    const isLatest = idx === 0;
+    const canCancel = isLatest && !ord.cancelled && elapsedSec < 120;
+
+        let statusBadge = "";
+    if (ord.cancelled) {
+      statusBadge = `<span style="background:#fee2e2;color:#b91c1c;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;">❌ Cancelled</span>`;
+    } else if (ord.liveStatus === "delivered") {
+      statusBadge = `<span style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;">✅ Delivered</span>`;
+    } else if (ord.liveStatus === "ontheway") {
+      statusBadge = `<span style="background:#dbeafe;color:#1d4ed8;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;">🛵 On the Way</span>`;
+    } else if (ord.liveStatus === "ready") {
+      statusBadge = `<span style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;">👨‍🍳 Order Ready</span>`;
+    } else {
+      statusBadge = `<span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;">👨‍🍳 Preparing Order...</span>`;
+    }
+    
+
+    cardsHtml += `
+      <div style="background:#fff;border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.05);border:1px solid #e5e7eb;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+          <div>${statusBadge}</div>
+          ${canCancel ? `<button id="myOrderCancelBtn" onclick="cancelCustomerOrder()" style="background:#dc2626;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">❌ Cancel (${120 - elapsedSec}s)</button>` : `<span style="font-size:11px;color:#6b7280;">${ord.timeNow || ""}</span>`}
+        </div>
+        <div style="font-size:14px;font-weight:800;color:#111827;margin-bottom:6px;">Order #${ord.orderId} • AED ${ord.grandTotal}</div>
+        <pre style="background:#f8fafc;padding:8px 10px;border-radius:10px;font-size:12px;font-family:inherit;white-space:pre-wrap;margin:0 0 10px;color:#374151;">${ord.itemsList}</pre>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #e5e7eb;padding-top:10px;">
+          <span style="font-size:12px;color:#6b7280;">${ord.area || "India"}</span>
+          <button type="button" onclick="reorderFromHistory(${idx})" style="background:#7d0a0e;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">🔄 Reorder</button>
+        </div>
+      </div>`;
+  });
+
+  modal.innerHTML = `
+    <div style="max-width:480px;margin:0 auto;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <div>
+           <h2 style="margin:0;font-size:18px;color:#111827;">My Orders <button onclick="if(confirm('Clear order history?')){localStorage.removeItem('tastro_order_history');localStorage.removeItem('dairah_customer_last_order');openMyOrdersPage();}" style="background:#fee2e2;color:#b91c1c;border:none;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;margin-left:6px;cursor:pointer;">Clear</button></h2>
+           <span style="font-size:12px;color:#6b7280;">Sajilo Mart • India</span>
+        </div>
+      <button type="button" onclick="openDairahSupportModal()" style="background:#eef7f1;border:1.5px solid #7d0a0e;color:#7d0a0e;padding:6px 12px;border-radius:20px;font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">🎧 Support</button>
+            
+      </div>
+      ${cardsHtml}
+    </div>`;
+
+  if (cancelTimerInterval) clearInterval(cancelTimerInterval);
+  const latest = history[0];
+  if (latest && !latest.cancelled && Math.floor((Date.now() - latest.placedAt) / 1000) < 120) {
+    cancelTimerInterval = setInterval(() => {
+      const left = 120 - Math.floor((Date.now() - latest.placedAt) / 1000);
+      const cBtn = document.getElementById("myOrderCancelBtn");
+      if (!cBtn) return clearInterval(cancelTimerInterval);
+      if (left <= 0) {
+        cBtn.remove();
+        clearInterval(cancelTimerInterval);
+      } else {
+        cBtn.innerText = `❌ Cancel (${left}s)`;
+      }
+    }, 1000);
+  }
+}
+// 4-Second Auto-Refresh for Ready, On The Way & Delivered
+if (!window.tastroOrderAutoRefresh) {
+  window.tastroOrderAutoRefresh = setInterval(() => {
+    const modal = document.getElementById("lastOrderModal");
+    if (modal && modal.style.display !== "none") {
+      syncTelegramButtonClicks().then(updated => {
+        if (updated) {
+          openLastOrderModal(false);
+        }
+      });
+    }
+      }, 4000);
+}
+      
+      
+function openLastOrderModal(isNew = false) {
+  if (!isNew) {
+    openMyOrdersPage();
+    return;
+  }
+  const data = JSON.parse(localStorage.getItem("dairah_customer_last_order") || "null");
+  if (!data) return;
+
+  let modal = document.getElementById("lastOrderModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "lastOrderModal";
+    document.body.appendChild(modal);
+  }
+  modal.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;";
+
+  const elapsedSec = Math.floor((Date.now() - data.placedAt) / 1000);
+  const canCancel = !data.cancelled && elapsedSec < 120;
+
+  modal.innerHTML = `
+    <div style="background:#fff;width:100%;max-width:400px;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,0.2);">
+      <div style="background:#dcfce7;color:#166534;padding:10px;border-radius:12px;text-align:center;font-weight:800;font-size:15px;margin-bottom:12px;">✅ Order Sent to Sajilo Mart!</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-size:16px;color:#111827;">🧾 Order #${data.orderId}</strong>
+        <span style="font-size:12px;color:#6b7280;">${data.timeNow}</span>
+      </div>
+      <pre style="background:#f8fafc;padding:10px;border-radius:10px;font-size:13px;font-family:inherit;white-space:pre-wrap;margin:8px 0;">${data.itemsList}</pre>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;color:#7d0a0e;border-top:1px solid #e5e7eb;padding-top:10px;margin-bottom:14px;">
+        <span>Grand Total:</span><span>AED ${data.grandTotal}</span>
+      </div>
+      ${canCancel ? `<button id="cancelOrderBtn" onclick="cancelCustomerOrder()" style="width:100%;background:#dc2626;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:700;font-size:14px;margin-bottom:8px;cursor:pointer;">❌ Cancel Order (${120 - elapsedSec}s left)</button>` : ""}
+      <button onclick="closeLastOrderModal()" style="width:100%;background:#7d0a0e;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;">Close Receipt</button>
+    </div>`;
+
+  if (cancelTimerInterval) clearInterval(cancelTimerInterval);
+  if (canCancel) {
+    cancelTimerInterval = setInterval(() => {
+      const left = 120 - Math.floor((Date.now() - data.placedAt) / 1000);
+      const cBtn = document.getElementById("cancelOrderBtn");
+      if (!cBtn) return clearInterval(cancelTimerInterval);
+      if (left <= 0) {
+        cBtn.remove();
+        clearInterval(cancelTimerInterval);
+      } else {
+        cBtn.innerText = `❌ Cancel Order (${left}s left)`;
+      }
+    }, 1000);
+  }
+}
+
+
+
+      function closeLastOrderModal() {
+  if (cancelTimerInterval) clearInterval(cancelTimerInterval);
+  const modal = document.getElementById("lastOrderModal");
+  if (modal) modal.style.display = "none";
+}
+
+function cancelCustomerOrder() {
+  const data = JSON.parse(localStorage.getItem("dairah_customer_last_order") || "null");
+  if (!data || data.cancelled) return;
+  
+    data.cancelled = true;
+  localStorage.setItem("dairah_customer_last_order", JSON.stringify(data));
+  let histArr = JSON.parse(localStorage.getItem("tastro_order_history") || "[]");
+  if (histArr.length && histArr[0].orderId === data.orderId) {
+    histArr[0].cancelled = true;
+    localStorage.setItem("tastro_order_history", JSON.stringify(histArr));
+  }
+  if (cancelTimerInterval) clearInterval(cancelTimerInterval);
+  updateLiveOrderBanner();
+  openMyOrdersPage();
+  
+
+  const cancelMsg = `❌ Order #${data.orderId} (${data.name} - AED ${data.grandTotal}) Cancelled by Customer & Slip Removed.`;
+  if (data.tgMsgId) {
+    fetch("/api/cancel", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ msgId: data.tgMsgId, sig: data.tgSig, text: cancelMsg }) }).catch(() => {});
+  }
+
+  openLastOrderModal(false);
+}
+
+updateLiveOrderBanner();
+setInterval(() => { if (!document.hidden) updateLiveOrderBanner(); }, 1000);
+      
+  
+    loadSavedAddress();
+    checkBreakfastTime();
+    renderMenu();
+/* === AUTO BANNER SLIDER + SWIPE + HOLD LOGIC === */
+function openBannerItem(keyword) {
+  const allBtn = document.querySelector(".cat-btn");
+  if (allBtn && typeof selectCategory === "function") {
+    selectCategory("All", allBtn);
+  }
+  const searchBox = document.getElementById("searchInput");
+  if (searchBox) {
+    searchBox.value = keyword;
+    if (typeof renderMenu === "function") renderMenu();
+    else searchBox.dispatchEvent(new Event("keyup"));
+    document.getElementById("menuList")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+// GitHub repo ka pata (github.io address se)
+const GH = /\.github\.io$/.test(location.hostname)
+  ? location.hostname.split(".")[0] + "/" + (location.pathname.split("/").filter(x => x && !/\.html$/.test(x))[0] || location.hostname)
+  : "";
+// Panel ki nayi photo seedha repo se (deploy ka wait nahi)
+function rawUrl(n) { return GH && /^(banner[1-4]|item)_[0-9]+\.jpg$/.test(n) ? "https://raw.githubusercontent.com/" + GH + "/HEAD/" + n : n; }
+function bannerUrl(n) { return rawUrl(n); }
+let settingsJob = null, settingsAt = 0;
+function getSettings() {
+  if (settingsJob && Date.now() - settingsAt < 5000) return settingsJob;
+  settingsAt = Date.now();
+  const site = () => fetch("settings.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null);
+  const live = !GH ? site() : fetch("https://api.github.com/repos/" + GH + "/contents/settings.json", { cache: "no-cache", headers: { Accept: "application/vnd.github.raw+json" } })
+    .then(r => r.ok ? r.json() : site(), site);
+  settingsJob = live.then(c => { if (c) try { localStorage.setItem("sos_cfg", JSON.stringify(c)); } catch (e) {} return c; });
+  return settingsJob;
+}
+
+const BANNER_CONFIG = [
+  { img: "banner1.jpg", btnText: "Order Now →", action: () => openBannerItem("Chana Masala") },
+  { img: "banner2.jpg", btnText: "Order Now →", action: () => openBannerItem("") },
+  { img: "banner3.jpg", btnText: "Order Now →", action: () => openBannerItem("Aloo Paratha") },
+  { img: "banner4.jpg", btnText: "Order Now →", action: () => openBannerItem("Tikka") }
+];
+
+(function initPromoSlider() {
+  const slider = document.getElementById("promoSlider");
+  const track = document.getElementById("promoTrack");
+  const dotsWrap = document.getElementById("promoDots");
+  if (!slider || !track) return;
+
+  let slides = [], idx = 0, timer = null;
+  let down = false, dragging = false, noTap = false, startX = 0, startY = 0, downAt = 0;
+
+  function stopAuto() { clearInterval(timer); timer = null; }
+  function startAuto() {
+    stopAuto();
+    if (slides.length > 1 && !down) timer = setInterval(() => goTo(idx + 1), 3500);
+  }
+  function goTo(n) {
+    const len = slides.length;
+    idx = len ? ((n % len) + len) % len : 0;   // 0 banner par bhi number kharab nahi hoga
+    track.style.transition = "";
+    track.style.transform = "translateX(-" + idx * 100 + "%)";
+    dotsWrap.querySelectorAll(".promo-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+  }
+  function render() {
+    slides = BANNER_CONFIG.filter(b => b.slide).map(b => b.slide);
+    slides.forEach(s => track.appendChild(s));   // hamesha 1,2,3,4 ke order me
+    slider.style.display = slides.length ? "block" : "none";   // banner nahi to khali box bhi nahi
+    dotsWrap.innerHTML = slides.map(() => '<span class="promo-dot"></span>').join("");
+    dotsWrap.style.display = slides.length > 1 ? "flex" : "none";
+    goTo(idx < slides.length ? idx : 0);
+    startAuto();
+    if (window.sosLabels) window.sosLabels();
+  }
+  function removeSlide(item) {
+    if (item.slide) { item.slide.remove(); item.slide = null; }
+    render();
+  }
+  function load(item) {
+    const name = item.img;
+    if (name === "off") { removeSlide(item); return; }
+    const tryUrl = (url, next) => {
+      const test = new Image();
+      test.onload = () => {
+        if (item.img !== name) return;
+        if (!item.slide) {
+          item.slide = document.createElement("div");
+          item.slide.className = "promo-slide";
+          item.slide.innerHTML = '<img alt="" draggable="false"><button type="button" class="promo-cta"></button>';
+          item.slide.querySelector("button").textContent = item.btnText;
+          item.slide.onclick = () => { if (!noTap) bannerClick(item); };
+        }
+        item.slide.querySelector("img").src = url;
+        render();
+      };
+      test.onerror = () => { if (item.img === name) next(); };
+      test.src = url;
+    };
+    // photo na mile (delete ho gayi) to tooti photo ke bajay banner hata do
+    const gone = () => removeSlide(item);
+    const url = bannerUrl(name);
+    tryUrl(url, url === name ? gone : () => tryUrl(name, gone));
+  }
+
+  window.sosBanner = (i, src) => {
+    const item = BANNER_CONFIG[i];
+    if (!item || item.img === src) return;
+    item.img = src;
+    load(item);
+  };
+  BANNER_CONFIG.forEach(load);
+
+  slider.addEventListener("pointerdown", (e) => {
+    down = true; dragging = false; noTap = false;
+    startX = e.clientX; startY = e.clientY; downAt = Date.now();
+    stopAuto();   // dabaye rakho to ruk jayega
+  });
+  slider.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (!dragging && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+      dragging = true; noTap = true;
+      try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+       }
+    if (dragging && slides.length > 1) {   // banner ungli ke saath chalega
+      track.style.transition = "none";
+      track.style.transform = "translateX(calc(-" + idx * 100 + "% + " + dx + "px))";
+    }
+  });
+  function release(e) {
+    if (!down) return;
+    down = false;
+    const dx = e.clientX - startX;
+    if (Date.now() - downAt > 400) noTap = true;   // hold ke baad tap nahi
+    if (dragging) goTo(Math.abs(dx) > 40 && e.type === "pointerup" ? idx + (dx < 0 ? 1 : -1) : idx);
+    dragging = false;
+    startAuto();
+  }
+  window.addEventListener("pointerup", release);
+  window.addEventListener("pointercancel", release);
+  slider.addEventListener("contextmenu", (e) => e.preventDefault());
+  document.addEventListener("visibilitychange", () => { down = false; document.hidden ? stopAuto() : startAuto(); });
+})();
+      
+    /* === SEARCH CLEAR (X) BUTTON LOGIC === */
+const sInput = document.getElementById("searchInput");
+const cBtn = document.getElementById("clearSearchBtn");
+function toggleClearBtn() {
+  if (cBtn && sInput) cBtn.style.display = sInput.value.trim() ? "flex" : "none";
+}
+function clearSearchBox() {
+  if (!sInput) return;
+  sInput.value = "";
+   toggleClearBtn();
+  const allBtn = document.querySelector(".cat-btn");
+  if (allBtn) allBtn.click();
+  else if (typeof renderMenu === "function") renderMenu();
+}
+if (sInput) {
+  sInput.addEventListener("input", toggleClearBtn);
+  sInput.addEventListener("keyup", toggleClearBtn);
+}
+const origOpenBannerItem = window.openBannerItem;
+if (typeof origOpenBannerItem === "function") {
+  window.openBannerItem = function(keyword) {
+    origOpenBannerItem(keyword);
+    toggleClearBtn();
+  };
+}
+    
+      
+        // === EASY RESTAURANT & ANTI-SPAM SETTINGS (WHATSAPP VERIFIED SUPPORT) ===
+  const DAIRAH_SUPPORT_CONFIG = {
+    realWhatsAppNumber: "971558107469",
+    validMinutes: 90,
+    maxWrongAttempts: 5,
+    blockHours: 3
+  };
+
+  function openDairahSupportModal() {
+    let modal = document.getElementById("dairahSupportModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "dairahSupportModal";
+      modal.style.cssText = "position:fixed;inset:0;background:rgba(28,25,23,0.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99999;font-family:system-ui,-apple-system,sans-serif;";
+      modal.onclick = function (e) { if (e.target === modal) modal.style.display = "none"; };
+      document.body.appendChild(modal);
+    }
+    modal.style.padding = "16px";
+    modal.style.display = "flex";
+    renderSupportModalBody();
+  }
+
+  function renderSupportModalBody() {
+    const modal = document.getElementById("dairahSupportModal");
+    if (!modal) return;
+
+    const blockUntil = Number(localStorage.getItem("dairah_support_block_until") || 0);
+    const now = Date.now();
+
+    if (blockUntil > now) {
+      const minsLeft = Math.ceil((blockUntil - now) / 60000);
+      modal.innerHTML = `
+        <div style="background:#fff;width:100%;max-width:380px;border-radius:20px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="font-size:15px;color:#b91c1c;">⛔ Support Temporarily Locked</strong>
+            <button onclick="document.getElementById('dairahSupportModal').style.display='none'" style="border:none;background:#f3f4f6;width:30px;height:30px;border-radius:50%;cursor:pointer;">✕</button>
+          </div>
+          <p style="font-size:13px;color:#4b5563;line-height:1.5;">
+            5 invalid order numbers entered. Customer support is blocked for <strong>${minsLeft} minutes</strong>.
+          </p>
+        </div>`;
+      return;
+    }
+
+    modal.innerHTML = `
+      <div style="background:#fff;width:100%;max-width:390px;border-radius:22px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,0.22);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+          <div>
+            <strong style="font-size:15.5px;color:#1c1917;">🎧 Sajilo Mart Customer Care</strong>
+            <div style="font-size:11px;color:#8f1216;font-weight:600;margin-top:2px;">● Verified Order Support</div>
+          </div>
+          <button onclick="document.getElementById('dairahSupportModal').style.display='none'" style="border:none;background:#f3f4f6;width:30px;height:30px;border-radius:50%;cursor:pointer;">✕</button>
+        </div>
+
+<div style="background:#f1f8f4;border-radius:12px;padding:11px 13px;font-size:13px;color:#1c1917;margin-bottom:12px;line-height:1.4;">
+          👋 Hello! Please enter <strong>your order number</strong> (placed within the last 1.5 hours):
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <input type="number" id="verifyOrderInput" placeholder="e.g. 9240" style="flex:1;padding:11px 13px;border:1.5px solid #d6d3d1;border-radius:12px;font-size:15px;font-weight:600;outline:none;" />
+          <button type="button" onclick="verifyCustomerOrderCode()" style="background:#6b080b;color:#fff;border:none;padding:0 18px;border-radius:12px;font-weight:600;cursor:pointer;">Verify</button>
+        </div>
+
+        <div id="verifyOrderFeedback" style="margin-top:10px;"></div>
+      </div>`;
+  }
+
+  function verifyCustomerOrderCode() {
+    const input = document.getElementById("verifyOrderInput");
+    const feedback = document.getElementById("verifyOrderFeedback");
+    const entered = String(input.value || "").trim().replace("#", "");
+
+    if (!entered) {
+      feedback.innerHTML = `<span style="color:#dc2626;font-size:12px;font-weight:600;">Please enter your order number.</span>`;
+      return;
+    }
+
+    let historyArr = [];
+    try {
+      historyArr = JSON.parse(localStorage.getItem("tastro_order_history") || "[]");
+      const lastOrd = JSON.parse(localStorage.getItem("dairah_customer_last_order") || "null");
+      if (lastOrd && !historyArr.some(o => String(o.orderId || o.id) === String(lastOrd.orderId || lastOrd.id))) {
+        historyArr.unshift(lastOrd);
+      }
+    } catch (e) {}
+
+    const pageText = document.body.innerText || "";
+    const isVisibleOnScreen = pageText.includes("#" + entered) || pageText.includes("Order #" + entered);
+
+    const matchedOrder = historyArr.find(o => {
+      const oid = String(o.orderId || o.id || "").replace("#", "");
+      return oid === entered;
+    });
+
+    const now = Date.now();
+    const maxAgeMs = DAIRAH_SUPPORT_CONFIG.validMinutes * 60 * 1000;
+    const orderTime = matchedOrder ? Number(matchedOrder.placedAt || matchedOrder.timestamp || now) : now;
+
+    if ((matchedOrder || isVisibleOnScreen) && (now - orderTime <= maxAgeMs)) {
+      localStorage.setItem("dairah_wrong_tries", "0");
+      localStorage.removeItem("dairah_support_block_until");
+
+      const waMsg = "Hello Sajilo Mart Support! Need help with my verified Order #" + entered + ".";
+      const waUrl = "whatsapp://send?phone=" + DAIRAH_SUPPORT_CONFIG.realWhatsAppNumber + "&text=" + encodeURIComponent(waMsg);
+      
+      feedback.innerHTML = `
+        <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:13px;">
+          <div style="color:#065f46;font-weight:700;font-size:14px;margin-bottom:4px;">
+            ✨ Thank you! Order #${entered} Verified.
+          </div>
+          <div style="color:#047857;font-size:12px;margin-bottom:10px;">
+            Tap below to chat or call directly on WhatsApp.
+          </div>
+          <a href="${waUrl}" target="_blank" style="display:block;width:100%;text-align:center;text-decoration:none;background:#128C7E;color:#fff;padding:12px;border-radius:12px;font-size:14px;font-weight:700;">
+            💬 Continue to WhatsApp
+          </a>
+        </div>`;
+      return;
+    }
+
+    let tries = Number(localStorage.getItem("dairah_wrong_tries") || 0) + 1;
+    localStorage.setItem("dairah_wrong_tries", String(tries));
+
+    if (tries >= DAIRAH_SUPPORT_CONFIG.maxWrongAttempts) {
+      localStorage.setItem("dairah_support_block_until", String(Date.now() + DAIRAH_SUPPORT_CONFIG.blockHours * 3600 * 1000));
+      localStorage.setItem("dairah_wrong_tries", "0");
+      renderSupportModalBody();
+    } else {
+      const left = DAIRAH_SUPPORT_CONFIG.maxWrongAttempts - tries;
+      feedback.innerHTML = `<span style="color:#dc2626;font-size:12px;font-weight:600;">❌ Invalid or expired order number. ${left} attempt(s) left.</span>`;
+    }
+  }
+
+
+  
+
+
+  // === DAIRAH CUSTOM THEME POPUPS (GPS REMINDER & CLEAR HISTORY) ===
+(function initDairahThemePopups() {
+  function openDairahThemeBox({ icon, iconBg, title, text, btnText, btnColor, showCancel, onAction }) {
+    let box = document.getElementById("dairahThemePopup");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "dairahThemePopup";
+      box.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;font-family:sans-serif;";
+      document.body.appendChild(box);
+    }
+
+    box.innerHTML = `
+      <div style="background:#fff;width:100%;max-width:345px;border-radius:18px;padding:22px 18px 18px;box-shadow:0 12px 32px rgba(0,0,0,0.22);border:1px solid #dce6df;text-align:center;">
+        <div style="width:46px;height:46px;border-radius:50%;background:${iconBg};display:flex;align-items:center;justify-content:center;font-size:21px;margin:0 auto 12px;">
+          ${icon}
+        </div>
+        <div style="font-size:16.5px;font-weight:700;color:#16211a;margin-bottom:6px;">${title}</div>
+        <div style="font-size:13.5px;color:#4b5563;line-height:1.45;margin-bottom:18px;">${text}</div>
+        <div style="display:flex;gap:10px;">
+          ${showCancel ? `<button type="button" id="dairahPopCancel" style="flex:1;padding:11px;border-radius:11px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;font-size:13.5px;cursor:pointer;">Cancel</button>` : ''}
+          <button type="button" id="dairahPopOk" style="flex:1;padding:11px;border-radius:11px;border:none;background:${btnColor};color:#fff;font-weight:700;font-size:13.5px;cursor:pointer;">
+            ${btnText}
+          </button>
+        </div>
+      </div>
+    `;
+    box.style.display = "flex";
+
+    document.getElementById("dairahPopOk").onclick = function() {
+      box.style.display = "none";
+      if (typeof onAction === "function") onAction();
+    };
+    if (showCancel) {
+      document.getElementById("dairahPopCancel").onclick = function() {
+        box.style.display = "none";
+      };
+    }
+  }
+
+  // 1. GPS Reminder & Baaki Alerts Ko Dairah Theme Mein Badlega
+  window.alert = function(msg) {
+    const cleanMsg = String(msg || "").replace(/^⚠️\s*/, "");
+    const isGpsMissing = cleanMsg.toLowerCase().includes("gps") || cleanMsg.toLowerCase().includes("location");
+
+    openDairahThemeBox({
+      icon: isGpsMissing ? "📍" : "ℹ️",
+      iconBg: "#eef7f1",
+      title: isGpsMissing ? "Location Pin Required" : "Sajilo Mart",
+      text: cleanMsg,
+      btnText: isGpsMissing ? "📍 Attach Location Now" : "OK, Got it",
+      btnColor: "#7d0a0e",
+      showCancel: isGpsMissing,
+      onAction: function() {
+        if (isGpsMissing) {
+          const gpsBtn = document.getElementById("gpsBtn");
+          if (gpsBtn && typeof instantPinLocation === "function") {
+            instantPinLocation(gpsBtn);
+            gpsBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      }
+    });
+  };
+
+  // 2. "Clear order history?" Popup Ko Dairah Theme Mein Badlega
+  document.addEventListener("click", function(e) {
+    const el = e.target.closest("button, span, div");
+    if (el && el.innerText && el.innerText.trim() === "Clear") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openDairahThemeBox({
+        icon: "🗑️",
+        iconBg: "#fee2e2",
+        title: "Clear Order History?",
+        text: "Are you sure you want to remove all past orders from this device?",
+        btnText: "Yes, Clear",
+        btnColor: "#dc2626",
+        showCancel: true,
+        onAction: function() {
+          localStorage.removeItem("tastro_order_history");
+          localStorage.removeItem("dairah_customer_last_order");
+          if (typeof openMyOrdersPage === "function") openMyOrdersPage();
+        }
+      });
+    }
+  }, true);
+})();
+
+
+
+
+     </script>
+<script>
+// Panel se Promo ON/OFF aur code: settings.json
+(function(){
+  function load(){
+    getSettings()
+      .then(function(c){
+        if (!c) return;
+        if (c.gst >= 0) GST_RATE = c.gst / 100;
+        if (c.deliveryFee >= 0) DELIVERY_FEE = Number(c.deliveryFee);
+        document.querySelectorAll(".bill-row span").forEach(function(e){ if (/^VAT/.test(e.textContent)) e.textContent = "VAT (" + Math.round(GST_RATE * 1000) / 10 + "%):"; });
+        if (typeof c.promoCode === "string") PROMO_CODE = c.promoCode;
+        if (typeof c.promoOn === "boolean") PROMO_SYSTEM = c.promoOn ? "ON" : "OFF";
+        initPromoBox();
+        updateCartUI();
+      }).catch(function(){});
+  }
+  load();
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(); });
+})();
+</script>
+<script>
+// Manage App ke banners, menu aur UPI (settings.json)
+(function(){
+  var cfg = { banners: [] };
+  function clean(t){ return String(t || "").replace(/[<>"'`\\]/g, "").trim(); }
+  function $(i){ return document.getElementById(i); }
+  function action(img){ var n = (String(img).match(/banner(\d)/) || [])[1]; return n ? String((cfg.banners || [])[n - 1] || "").trim() : ""; }
+  // Banner box me likha dish naam menu se milao
+  function norm(t){ return String(t || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function dish(v){
+    var k = norm(v); if (k.length < 3 || /^copy/i.test(v)) return "";
+    var hit = menuData.find(function(m){ return norm(m.name) === k; }) || menuData.find(function(m){ return norm(m.name).indexOf(k) > -1; });
+    return hit ? hit.name : "";
+  }
+  // Banner photo par likha naam padho (ek baar), phir yaad rakho
+  var ocr = null, queue = Promise.resolve(), seen = {};
+  function library(){
+    return ocr || (ocr = new Promise(function(ok, no){
+      var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+      s.onload = function(){ Tesseract.createWorker("eng").then(ok, no); }; s.onerror = no; document.head.appendChild(s);
+    }).catch(function(e){ ocr = null; throw e; }));
+  }
+  function match(text){
+    var all = norm(text), best = "";
+    menuData.forEach(function(m){ var n = norm(m.name); if (n.length > 3 && all.indexOf(n) > -1 && n.length > norm(best).length) best = m.name; });
+    if (best) return best;
+    // poora naam na mile to shabd milao
+    var words = String(text).toLowerCase().split(/[^a-z0-9]+/), top = 0;
+    menuData.forEach(function(m){
+      var w = m.name.toLowerCase().split(/[^a-z0-9]+/).filter(function(x){ return x.length > 2; });
+      var n = w.filter(function(x){ return words.indexOf(x) > -1; }).length;
+      if (w.length && n === w.length && n > top) { top = n; best = m.name; }
+    });
+    return best;
+  }
+  function read(img){
+    if (seen[img]) return seen[img];
+    var job = seen[img] = queue.then(function(){
+      return fetch(rawUrl(img)).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(blob){
+        var key = "sos_banner:" + img + ":" + blob.size, old = null;
+        try { old = localStorage.getItem(key); } catch (e) {}
+        if (old) return match(old);
+        return library().then(function(w){ return w.recognize(blob); }).then(function(res){
+          var t = res.data.text || ""; try { localStorage.setItem(key, t || " "); } catch (e) {} return match(t);
+        });
+      });
+    }).catch(function(){ delete seen[img]; return ""; });
+    queue = job; return job;
+  }
+  // Page khulne ke baad chupchap pehle se padh lo, taaki tap par turant khule
+  setTimeout(function(){ BANNER_CONFIG.forEach(function(b){ if (!action(b.img)) read(b.img); }); }, 3500);
+  window.bannerClick = function(item){
+    var v = action(item.img);
+    if (!v) {
+      var done = function(n){ openBannerItem(n || ""); };
+      var wait = setTimeout(function(){ wait = 0; done(""); }, 6000);
+      read(item.img).then(function(n){ if (wait) { clearTimeout(wait); done(n); } });
+      return;
+    }
+    var d = v.replace(/[^0-9]/g, "");
+    if (d.length >= 10 && /^[0-9+ -]+$/.test(v)) { if (d.length === 10) d = "91" + d; window.location.href = "https://wa.me/" + d + "?text=" + encodeURIComponent("Hi, I want to claim your offer."); return; }
+    if (dish(v)) { openBannerItem(dish(v)); return; }
+    if (!/^copy/i.test(v) && !/^[a-z]+[0-9]+$/i.test(v)) { openBannerItem(v); return; }
+    var code = v.toUpperCase() === "COPY" ? cfg.promoCode : v.replace(/^copy[ :]*/i, "");
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ alert("Copied: " + code); }, function(){ alert("Your code: " + code); }); else alert("Your code: " + code);
+  };
+  function labels(){
+    document.querySelectorAll(".promo-slide").forEach(function(s){
+      var v = action(s.querySelector("img").getAttribute("src")), b = s.querySelector(".promo-cta");
+      if (v && b) b.textContent = /^[0-9+ -]{10,}$/.test(v) ? "Claim Now" : /^copy|^[a-z]+[0-9]+$/i.test(v) ? "Copy Code" : "Order Now →";
+    });
+  }
+  window.sosLabels = labels;
+  function menu(){
+    if (cfg.hideOld) menuData.length = 0;
+    var names = (cfg.menu || []).map(function(m){ return clean(m.name).toLowerCase(); });
+    for (var i = menuData.length - 1; i >= 0; i--) if (menuData[i].panel || names.indexOf(menuData[i].name.toLowerCase()) > -1) menuData.splice(i, 1);
+    var first = document.querySelector(".cat-btn");
+    (cfg.menu || []).forEach(function(m, k){
+      if (m.off) return;
+      var cat = clean(m.cat), v = [{ id: 9001 + k * 2, label: m.unit === "piece" ? "1 Pc" : "1kg", price: Number(m.full) }];
+      if (m.half > 0) v.unshift({ id: 9000 + k * 2, label: "500g", price: Number(m.half) });
+      if (m.quarter > 0) v.unshift({ id: 20000 + k, label: "250g", price: Number(m.quarter) });
+      menuData.unshift({ panel: 1, cat: cat, name: clean(m.name), desc: clean(m.desc), img: rawUrl(clean(m.img)) || "logo.jpg", rating: "New", variants: v });
+      var has = Array.prototype.some.call(document.querySelectorAll(".cat-btn"), function(b){ return b.textContent === cat || (b.getAttribute("onclick") || "").indexOf("'" + cat + "'") > -1; });
+      if (!has && first) { var b = document.createElement("button"); b.className = "cat-btn"; b.textContent = cat; b.onclick = function(){ selectCategory(cat, b); }; first.parentNode.appendChild(b); }
+    });
+    if (cfg.hideOld) document.querySelectorAll(".cat-btn").forEach(function(b){ if (b !== first && !menuData.some(function(x){ return (b.getAttribute("onclick") || "").indexOf("'" + x.cat + "'") > -1 || b.textContent === x.cat; })) b.style.display = "none"; });
+    renderMenu();
+  }
+  function total(){ return Number(($("grandTotalText").textContent || "").replace(/[^0-9.]/g, "")) || 0; }
+  function qr(){
+    var box = $("upiBox"); box.style.display = selectedPayment === "UPI" ? "block" : "none";
+    var ok = /^https:\/\//i.test(cfg.payLink || ""), a = $("upiLink"), ref = $("utr");
+    a.style.display = ok ? "block" : "none"; ref.style.display = ok ? "inline-block" : "none";
+    ref.placeholder = "Payment reference (optional)";
+    if (ok) { a.href = cfg.payLink; a.target = "_blank"; a.rel = "noopener"; }
+    $("upiAmt").textContent = ok ? "Pay AED " + total() : "Online payment is not set up yet.";
+  }
+  document.querySelectorAll(".pay-card").forEach(function(p){ p.addEventListener("click", qr); });
+  new MutationObserver(qr).observe($("grandTotalText"), { childList: true, characterData: true, subtree: true });
+  function closed(){ return cfg.open === false; }
+  function openState(){
+    document.body.classList.toggle("sos-closed", closed());
+  }
+  var qty = window.updateQty;
+  window.updateQty = function(id, ch){ if (closed() && ch > 0) { alert("Shop is closed right now."); return; } return qty.apply(this, arguments); };
+  var place = window.placeOrder;
+  window.placeOrder = function(){
+    if (closed()) { alert("Shop is closed right now."); return; }
+    window.sosUtr = $("utr").value.trim();
+    if (selectedPayment === "UPI") {
+      if (!cfg.payLink) { alert("Online payment is not available. Please choose Cash on Delivery."); return; }
+    }
+    var out = place.apply(this, arguments);
+    return out;
+  };
+  function extras(){
+    if (typeof cfg.support === "string") DAIRAH_SUPPORT_CONFIG.realWhatsAppNumber = String(cfg.support).replace(/[^0-9]/g, "");
+    var old = $("socialBox"); if (old) old.remove();
+    var ig = /^https:\/\/(www\.)?instagram\.com\//.test(cfg.instagram || "") ? clean(cfg.instagram) : "";
+    var yt = /^https:\/\/((www\.|m\.)?youtube\.com|youtu\.be)\//.test(cfg.youtube || "") ? clean(cfg.youtube) : "";
+    if (!ig && !yt) return;
+    var box = document.createElement("div"); box.id = "socialBox";
+    box.style.cssText = "display:flex;justify-content:space-evenly;margin:14px 16px 4px;padding:14px;background:#fbeae4;border:1px solid #8f1216;border-radius:18px";
+    function icon(url, label, svg){ return url ? '<a href="' + url + '" target="_blank" rel="noopener" aria-label="' + label + '" style="background:#fff;border-radius:16px;padding:10px;line-height:0">' + svg + '</a>' : ""; }
+    box.innerHTML = icon(ig, "Instagram", '<svg width="44" height="44" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#d6249f"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.3" cy="7.7" r="1.2" fill="#fff"/></svg>') +
+      icon(yt, "YouTube", '<svg width="44" height="44" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="#f00"/><path d="M10 8.5l6 3.5-6 3.5z" fill="#fff"/></svg>');
+    $("placeOrderBtn").insertAdjacentElement("afterend", box);
+  }
+  var last = "";
+  function apply(c){
+    if (!c) return;
+    var s = JSON.stringify(c); if (s === last) return; last = s; cfg = c; window.sosCfg = c;
+    (c.bannerImgs || []).forEach(function(n, i){ if (n === "off" || /^banner[1-4]_[0-9]+\.jpg$/.test(n)) sosBanner(i, n); });
+    extras(); menu(); openState(); qr(); labels(); setTimeout(labels, 2500);
+  }
+  function load(){ getSettings().then(apply).catch(function(){}); }
+  try { apply(JSON.parse(localStorage.getItem("sos_cfg"))); } catch (e) {}
+  load();
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(); });
+  setInterval(function(){ if (!document.hidden) load(); }, 90000);
+})();
+</script>
+<style>
+body.sos-closed #menuList{filter:grayscale(1);opacity:.5}
+body.sos-closed #menuList::before{content:"Shop is closed right now";display:block;text-align:center;font-weight:800;padding:12px}
+</style>
+<style>
+/* NAYA LOOK */
+body{background:#faf0e6}
+.header{background:radial-gradient(120px 90px at 0 0,rgba(125,10,14,.22),transparent),radial-gradient(150px 100px at 100% 0,rgba(125,10,14,.2),transparent),linear-gradient(180deg,#fdf0e6,#faf0e6);border-bottom:0}
+.header h1{font-size:21px;line-height:1.1;letter-spacing:.3px}
+.sos-tag{font-size:12.5px;font-weight:600;color:#6b080b;margin:2px 0 4px}
+.search-box input{border:0 !important;border-radius:24px !important;background:#fff !important;box-shadow:0 3px 12px rgba(90,20,10,.14) !important;padding-top:13px;padding-bottom:13px;width:100%}
+.cat-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:76px;min-height:68px;border-radius:16px;padding:8px 10px;border:0;box-shadow:0 2px 10px rgba(90,20,10,.1);font-weight:700;line-height:1.15;flex-shrink:0}
+.cat-btn::before{content:"🛍️";font-size:22px}
+.cat-btn[onclick*="'All'"]::before{content:"🛍️"}
+.cat-btn[onclick*="Grills"]::before{content:"🍢"}
+.cat-btn[onclick*="Biryani"]::before{content:"🍚"}
+.cat-btn[onclick*="Main"]::before{content:"🍛"}
+.cat-btn[onclick*="Drinks"]::before{content:"🍹"}
+.cat-btn.active{background:#7d0a0e;color:#fff}
+.item-card{border:0;border-radius:18px;padding:10px;box-shadow:0 3px 14px rgba(90,20,10,.1)}
+.item-card:not(.expanded) .dish-thumb{width:112px;height:96px;border:0;border-radius:14px}
+.add-btn{background:#7d0a0e;border-radius:22px;padding:10px 18px;box-shadow:0 3px 8px rgba(125,10,14,.25)}
+.promo-cta{border-radius:22px}
+.tastro-bottom-nav{border-radius:22px 22px 0 0;box-shadow:0 -4px 16px rgba(90,20,10,.12)}
+.tastro-nav-item.active{box-shadow:inset 0 -3px 0 #7d0a0e}
+</style>
+<script>
+(function(){ var h = document.querySelector(".header h1"); if (h) h.insertAdjacentHTML("afterend", '<div class="sos-tag">Shop • Eat • Enjoy 🛒</div>'); })();
+</script>
+<style>
+.search-box input{box-shadow:none !important;background:transparent !important}
+.promo-slide img{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+<script>
+// OFFLINE MENU: page aur saari photos phone mein rakho; order ke liye internet chahiye
+(function(){
+  function popup(){ alert("Please turn on your internet to place the order."); }
+  var place = window.placeOrder, busy = false;
+  window.placeOrder = function(){
+    var self = this, args = arguments;
+    if (!navigator.onLine) { popup(); return; }
+    if (busy) return; busy = true;
+    var stop = new AbortController(), timer = setTimeout(function(){ stop.abort(); }, 8000);
+    fetch("settings.json?ping=" + Date.now(), { cache: "no-store", signal: stop.signal })
+      .then(function(){ clearTimeout(timer); busy = false; place.apply(self, args); }, function(){ clearTimeout(timer); busy = false; popup(); });
+  };
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.register("sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){
+    setTimeout(function(){
+      var list = menuData.map(function(m){ return m.img; }).concat(["logo.jpg", "banner1.jpg", "banner2.jpg", "banner3.jpg", "banner4.jpg"],
+        Array.prototype.map.call(document.images, function(i){ return i.src; }));
+      var done = {};
+      list.reduce(function(chain, u){
+        if (!u || done[u] || u.indexOf("data:") === 0) return chain; done[u] = 1;
+        return chain.then(function(){ return new Promise(function(ok){ var i = new Image(); i.onload = i.onerror = ok; i.src = u; }); });
+      }, Promise.resolve());
+    }, 3000);
+  }).catch(function(){});
+})();
+</script>
+<style>
+/* SAJILO MART design */
+body{background:#faf0e6}
+.header{position:relative;overflow:hidden;background:#faf0e6 !important}
+.header::before,.header::after{content:"";position:absolute;pointer-events:none;border-radius:0 0 0 100%}
+.header::before{top:0;right:0;width:46%;height:78px;background:linear-gradient(135deg,#f3c35a,#b86e00)}
+.header::after{top:-9px;right:-6px;width:45%;height:74px;background:#870b0f}
+.header h1{color:#7d0a0e;font-weight:900}
+.item-card{background:#fdf7f2}
+.item-card h3{color:#5c0609}
+.tastro-bottom-nav{overflow:visible;background:#fdf6f0 !important;border:0 !important;border-radius:0 !important}
+.tastro-bottom-nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:26px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath fill='%237d0a0e' d='M0 26V14Q35 -6 130 14Q60 8 0 26ZM400 26V0Q350 24 270 26Z'/%3E%3Cpath fill='none' stroke='%23d99a26' stroke-width='3' d='M0 16Q45 0 160 20M400 6Q355 24 290 26'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.tastro-nav-item.active{color:#7d0a0e !important;box-shadow:inset 0 -4px 0 #7d0a0e !important}
+.cat-btn[data-icon]::before{content:attr(data-icon) !important}
+</style>
+<script>
+(function(){
+  var map=[[/^all/i,"🛍️"],[/veg|sabzi|sabji/i,"🥦"],[/fruit/i,"🍎"],[/cream|lotion/i,"🧴"],[/beauty|cosmetic|makeup/i,"💄"],[/hair|shampoo/i,"💇"],[/soap|bath/i,"🧼"],[/grocery|kirana/i,"🛒"],[/rice|atta|dal/i,"🌾"],[/spice|masala/i,"🌶️"],[/oil|ghee/i,"🫙"],[/drink|juice/i,"🥤"],[/snack|biscuit/i,"🍪"],[/dairy|milk/i,"🥛"],[/baby/i,"🍼"],[/clean|home/i,"🧽"]];
+  var bar=document.getElementById("categoryBar");
+  function icons(){ bar.querySelectorAll(".cat-btn").forEach(function(b){ var t=b.textContent.trim(), m=map.find(function(x){return x[0].test(t);}); b.setAttribute("data-icon", m?m[1]:"🛍️"); }); }
+  new MutationObserver(icons).observe(bar,{childList:true}); icons();
+})();
+</script>
+<script>
+/* Delivery fare: air distance, set from panel (settings.json -> delivery) */
+(function(){
+  function d(){
+    var c = Object.assign({}, (window.sosCfg || {}).delivery || {});
+    var p = String(c.latlng || "").split(",");
+    if (p.length === 2) { c.shopLat = p[0]; c.shopLng = p[1]; }
+    return c;
+  }
+  function ready(){ return !!(Number(d().shopLat) && Number(d().shopLng)); }
+  function km(){
+    var m = decodeURIComponent(userLocationLink || "").match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+    if (!m) return null;
+    var r = Math.PI/180, a = Number(d().shopLat)*r, b = Number(m[1])*r, x = (Number(m[2])-Number(d().shopLng))*r;
+    var s = Math.pow(Math.sin((b-a)/2),2) + Math.cos(a)*Math.cos(b)*Math.pow(Math.sin(x/2),2);
+    return 12742*Math.asin(Math.sqrt(s));
+  }
+  var last = "";
+  function apply(){
+    if (!window.sosCfg) return;
+    if (!(d().baseKm > 0 && d().baseFare >= 0 && d().baseFare !== "" && ready())) return;
+    var c = d(), k = ready() ? km() : null;
+    var fee = Number(c.baseFare) || 0;
+    if (k !== null) fee += Math.max(0, Math.ceil(k - Number(c.baseKm))) * (Number(c.perKm) || 0);
+    var sig = fee + "|" + DELIVERY_FEE;
+    DELIVERY_FEE = fee;
+    if (sig !== last) { last = sig; updateCartUI(); }
+  }
+  setInterval(apply, 700);
+  var place = window.placeOrder;
+  window.placeOrder = function(){
+    var self = this, args = arguments;
+    var pinned = function(){ return /-?\d+\.\d+\s*,\s*-?\d+\.\d+/.test(decodeURIComponent(userLocationLink || "")); };
+    if (!pinned()) {
+      userLocationLink = "";
+      instantPinLocation(null, function(){
+        apply();
+        if (pinned()) alert("Location pinned. Delivery charge: AED " + DELIVERY_FEE + ". Tap Place Order again.");
+        else alert("Please pin your location to place the order.");
+      });
+      return;
+    }
+    apply();
+    var k = ready() ? km() : null, max = Number(d().maxKm);
+    if (k !== null && max && k > max) { alert("Sorry, delivery is available only up to " + max + " km."); return; }
+    return place.apply(self, args);
+  };
+})();
+</script>
+</body>
+</html>   
