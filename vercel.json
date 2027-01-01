@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://github.com/Sameerkh0/SAJILO-MART-APK/releases/download/v1.0/Sajilo-Mart.apk",
+      "permanent": false
+    }
+  ]
+}
