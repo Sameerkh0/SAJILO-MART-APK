@@ -1,9 +1,9 @@
 {
   "name": "Sajilo Mart",
   "short_name": "Sajilo",
-  "description": "Sajilo Mart - Home Delivery in Dubai",
-  "start_url": "/",
-  "scope": "/",
+  "description": "Sajilo Mart - Home Delivery",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#faf0e6",
   "theme_color": "#7d0a0e",
