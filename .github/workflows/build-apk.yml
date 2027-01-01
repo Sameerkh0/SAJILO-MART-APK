@@ -148,6 +148,7 @@ jobs:
             "server": {
               "url": "$LIVE_URL",
               "cleartext": true,
+              "errorPath": "index.html",
               "allowNavigation": ["$HOST", "*.google.com", "wa.me", "https://whatsapp.com"]
             }
           }
