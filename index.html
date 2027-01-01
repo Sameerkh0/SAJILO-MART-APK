@@ -8,6 +8,14 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   
+    <!-- Sajilo Mart iOS & PWA Setup -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7d0a0e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sajilo Mart">
+  <link rel="apple-touch-icon" href="logo.jpg">
+  
   
   <style>
     :root {
@@ -2038,5 +2046,62 @@ body{background:#faf0e6}
   };
 })();
 </script>
+
+  <!-- Sajilo Mart Smart Install Banner (iOS & Android) -->
+  <div id="sajilo-install-banner" style="display:none; position:fixed; bottom:15px; left:15px; right:15px; background:#7d0a0e; color:#faf0e6; padding:14px 16px; border-radius:12px; box-shadow:0 8px 25px rgba(0,0,0,0.45); z-index:99999; font-family:sans-serif; align-items:center; justify-content:space-between; gap:12px; border:1px solid rgba(250,240,230,0.2);">
+    <img src="logo.jpg" alt="Sajilo Mart" style="width:42px; height:42px; border-radius:8px; object-fit:cover; flex-shrink:0;">
+    <div style="flex:1;">
+      <div style="font-weight:bold; font-size:15px; margin-bottom:2px; color:#ffffff;">Install Sajilo Mart</div>
+      <div id="sajilo-install-text" style="font-size:12px; color:#faf0e6; line-height:1.35;"></div>
+    </div>
+    <button id="sajilo-install-btn" style="display:none; background:#faf0e6; color:#7d0a0e; border:none; padding:8px 14px; border-radius:8px; font-weight:bold; font-size:13px; cursor:pointer; flex-shrink:0;">Install</button>
+    <button onclick="dismissSajiloBanner()" style="background:transparent; color:#faf0e6; border:none; font-size:22px; cursor:pointer; padding:0 4px; line-height:1;">&times;</button>
+  </div>
+
+  <script>
+    let deferredPrompt;
+    const banner = document.getElementById('sajilo-install-banner');
+    const installText = document.getElementById('sajilo-install-text');
+    const installBtn = document.getElementById('sajilo-install-btn');
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isAndroidWebView = /wv/.test(navigator.userAgent);
+    const isDismissed = sessionStorage.getItem('sajiloBannerClosed');
+
+    if (!isStandalone && !isAndroidWebView && !isDismissed) {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+      if (isIOS) {
+        installText.innerHTML = 'Neeche <b>Share (↑)</b> button par tap karein aur <b>"Add to Home Screen"</b> chunein.';
+        banner.style.display = 'flex';
+      } else {
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          installText.innerText = 'Fast order ke liye Sajilo Mart app install karein.';
+          installBtn.style.display = 'block';
+          banner.style.display = 'flex';
+        });
+      }
+    }
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          banner.style.display = 'none';
+        }
+        deferredPrompt = null;
+      }
+    });
+
+    function dismissSajiloBanner() {
+      banner.style.display = 'none';
+      sessionStorage.setItem('sajiloBannerClosed', 'true');
+    }
+  </script>
+
+  
 </body>
 </html>   
